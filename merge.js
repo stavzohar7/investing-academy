@@ -117,10 +117,6 @@ window.resolveLessonId = id => window.LESSON_ALIAS[id] || id;
 
 
 
-    [["l7-1", "l7-2"], "לינץ' וההשקעות של באפט", [
-      "סווגו חמש חברות לקטגוריות של לינץ'.",
-      "קראו מקרה אחד של באפט וכתבו מה הלקח.",
-      "כתבו \"סיפור בשתי דקות\" לחברה אחת."]],
     [["l7-3", "l7-9"], "תהליך ניתוח מניה מלא: פונדמנטלי וטכני", [
       "נתחו חברה אחת בכל השלבים עם הצ'קליסט באתר.",
       "הכינו כרטיס טכני והשוו לניתוח הפונדמנטלי.",
@@ -129,10 +125,6 @@ window.resolveLessonId = id => window.LESSON_ALIAS[id] || id;
       "הגדירו אחוזים לליבה ולוויין.",
       "קראו דוח 10-K: סיכונים, דיון ההנהלה (MD&A) והערות.",
       "רשמו שלוש הערות שוליים שמעניינות אתכם."]],
-    [["l7-7", "l7-8"], "ניתוח שבועי משלכם וקניות בעלי עניין", [
-      "בנו ניתוח שבועי משלכם לחמש מניות.",
-      "בדקו קניות מנהלים ב-EDGAR.",
-      "תעדו ביומן."]]
   ];
 
   const LINKS = {
@@ -151,9 +143,7 @@ window.resolveLessonId = id => window.LESSON_ALIAS[id] || id;
     "lp-1": [["מחשבון ריבית דריבית", "#tools/compound"]],
     "l6-1": [["יומן מסחר", "#journal"]],
     "l6-4": [["מהדורת החדשות", "#news"]],
-    "l7-1": [["רשימת מעקב", "#watchlist"]],
     "l7-3": [["צ'קליסט באפט", "#checklist"], ["מחשבון DCF", "#tools/dcf"]],
-    "l7-7": [["רשימת מעקב", "#watchlist"], ["הניתוח השבועי", "#weekly"]]
   };
   const C = window.CURRICULUM;
   const locate = id => { for (const lv of C) { const i = lv.lessons.findIndex(x => x.id === id); if (i >= 0) return { lv, i }; } return null; };
@@ -178,8 +168,8 @@ window.resolveLessonId = id => window.LESSON_ALIAS[id] || id;
     });
   });
 
-  // רמת המאסטר מקוצרת: שיעורי לינץ' ושל ניתוח שבועי עצמאי הוסרו (מזהים ישנים מופנים לתהליך הניתוח המלא)
-  ["l7-1", "l7-2", "l7-7", "l7-8"].forEach(id => { const t = locate(id); if (t) t.lv.lessons.splice(t.i, 1); window.LESSON_ALIAS[id] = "l7-3"; });
+  // רמת המאסטר מקוצרת: שיעורי לינץ' והניתוח השבועי העצמאי הוסרו. מזהים ישנים מופנים לתהליך הניתוח המלא
+  ["l7-1", "l7-2", "l7-7", "l7-8"].forEach(id => { window.LESSON_ALIAS[id] = "l7-3"; });
 
   window.migrateMerged = function () {
     const d = window.State && State.data; if (!d) return;

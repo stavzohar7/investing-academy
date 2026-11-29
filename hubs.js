@@ -47,14 +47,14 @@ function sectionCourseCard(section, label) {
 
 Routes.moneyhub = function () {
   app().innerHTML = `
-    <h1>💰 ניהול כסף</h1>
-    <p class="muted">הבסיס: לדעת לאן הכסף הולך, לסגור חובות יקרים, לבנות כרית ביטחון ולתכנן קדימה. זה עולם נפרד מ<a href="#investhub">מניות והשקעות</a>, והוא בא לפניו.</p>
+    <header class="hub-head hh-money"><span class="hh-ic" aria-hidden="true">💰</span><div><h1>ניהול כסף</h1>
+    <p>הבסיס: לדעת לאן הכסף הולך, לסגור חובות יקרים, לבנות כרית ביטחון ולתכנן קדימה. זה עולם נפרד מ<a href="#investhub">מניות והשקעות</a>, והוא בא לפניו.</p></div></header>
     ${sectionChips("money")}
     <a class="card health-banner" href="#health"><span aria-hidden="true" style="font-size:1.8rem">🩺</span><span><b>בדיקת בריאות פיננסית: 3 דקות, ציון ושלושה צעדים</b><br><span class="small muted">מתחילים מכאן כדי לדעת איפה אתם עומדים.</span></span><span class="btn small">לבדיקה ←</span></a>
     <div id="mhRem" class="mb"></div>
     ${sectionCourseCard("money", "📘 הקורס בניהול כסף")}
     <h2 class="mt">🧰 הכלים</h2>
-    <div class="tile-grid">${MONEY_TILES.map(tileHtml).join("")}</div>
+    <div class="tile-grid tg-money">${MONEY_TILES.map(tileHtml).join("")}</div>
     <div class="box mt">מוכנים להשקיע? קודם בדקו ב<a href="#ladder">סולם הכסף</a> שיש כרית ביטחון ושאין חוב יקר, ואז עברו ל<a href="#investhub">📈 השקעות ומניות</a>.</div>
     <p class="small muted mt">התוכן לימודי בלבד ואינו ייעוץ פיננסי, פנסיוני או מס.</p>`;
   const rem = document.getElementById("mhRem");
@@ -65,15 +65,15 @@ Routes.moneyhub = function () {
 
 Routes.investhub = function () {
   app().innerHTML = `
-    <h1>📈 השקעות ומניות</h1>
-    <p class="muted">ללמוד להשקיע: מניות, קרנות מדד, הערכת עסקים, סיכון ובניית תיק. זה עולם נפרד מ<a href="#moneyhub">ניהול הכסף האישי</a>, ומומלץ להגיע אליו אחרי שהבסיס מסודר.</p>
+    <header class="hub-head hh-invest"><span class="hh-ic" aria-hidden="true">📈</span><div><h1>השקעות ומניות</h1>
+    <p>ללמוד להשקיע: מניות, קרנות מדד, הערכת עסקים, סיכון ובניית תיק. זה עולם נפרד מ<a href="#moneyhub">ניהול הכסף האישי</a>, ומומלץ להגיע אליו אחרי שהבסיס מסודר.</p></div></header>
     ${sectionChips("invest")}
     <div class="box">⚠️ לפני שמשקיעים: כרית ביטחון, בלי חוב יקר, ופנסיה בבדיקה. אפשר לבדוק את זה ב<a href="#ladder">סולם הכסף</a> (בעולם ניהול הכסף).</div>
     <div class="mt">${sectionCourseCard("invest", "📘 הקורס בהשקעות")}</div>
     <h2 class="mt">🗺️ חלקי הקורס</h2>
     <div class="parts-grid">${PARTS.filter(p => p.section === "invest").map(partCard).join("")}</div>
     <h2 class="mt">🧰 הכלים והלמידה</h2>
-    <div class="tile-grid">${INVEST_TILES.map(tileHtml).join("")}</div>
+    <div class="tile-grid tg-invest">${INVEST_TILES.map(tileHtml).join("")}</div>
     <h2 class="mt">📡 מהשוק</h2>
     <p class="small muted">חומר להעשרה: ניתוח שבועי וחדשות. אינו המלצה לקנות או למכור.</p>
     <div class="today-row mb"><div id="weeklyTeaser"></div><div id="newsTeaser"></div></div>

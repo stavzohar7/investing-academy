@@ -41,7 +41,9 @@ Routes.ladder = function () {
         <p class="small muted">${esc(r.why)}</p><a class="small" href="${r.link[0]}">${esc(r.link[1])} ←</a></li>`).join("")}</ol>
     <p class="small muted mt">הכלי לימודי בלבד ואינו ייעוץ פיננסי. ההתקדמות נשמרת בדפדפן שלכם בלבד.</p>`;
   document.querySelectorAll(".rung input").forEach(c => c.onchange = () => {
+    const was = LADDER.every((_, i) => st[i]);
     st[c.dataset.i] = c.checked ? 1 : 0; if (!c.checked) delete st[c.dataset.i];
+    if (!was && LADDER.every((_, i) => st[i]) && window.confetti) confetti();
     try { localStorage.setItem("ia-ladder", JSON.stringify(st)); } catch (e) { /* ignore */ }
     draw();
   });

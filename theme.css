@@ -203,3 +203,55 @@ html.a11y-still .avatar.talk { animation: none; }
 .section-chip.sc-money[aria-current] { background: #0f9d8a; border-color: #0f9d8a; color: #fff; }
 .section-chip.sc-invest[aria-current] { background: #3b6bd6; border-color: #3b6bd6; color: #fff; }
 .section-chip:hover { border-color: var(--gold-bg); }
+
+/* ---- וואו: הירו חי, מגרש משחקים, טבעות, כותרות עולם, חשיפה בגלילה ---- */
+.hero { position: relative; overflow: hidden; isolation: isolate; }
+.hero::before, .hero::after { content: ""; position: absolute; z-index: -1; border-radius: 50%; filter: blur(60px); opacity: .55; pointer-events: none; }
+.hero::before { width: 360px; height: 360px; background: radial-gradient(circle, #2dd4bf, transparent 70%); top: -120px; inset-inline-start: -80px; }
+.hero::after { width: 320px; height: 320px; background: radial-gradient(circle, #3b6bd6, transparent 70%); bottom: -140px; inset-inline-end: 10%; }
+.hero h1 span { background: linear-gradient(90deg, #5eead4, #93c5fd, #5eead4); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; color: transparent; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero::before { animation: floatA 14s ease-in-out infinite alternate; }
+  .hero::after { animation: floatB 17s ease-in-out infinite alternate; }
+  .hero h1 span { animation: shine 6s linear infinite; }
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  .world, .tile, .part-card { transition: transform .2s, box-shadow .2s, border-color .2s; }
+  .world:hover { transform: translateY(-3px); box-shadow: 0 14px 34px rgba(10, 30, 60, .22); }
+}
+@keyframes floatA { to { transform: translate(60px, 40px) scale(1.15); } }
+@keyframes floatB { to { transform: translate(-70px, -30px) scale(1.1); } }
+@keyframes shine { to { background-position: 200% center; } }
+
+.play { background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .18); border-radius: 18px; padding: 16px 18px; backdrop-filter: blur(6px); color: #eaf3fb; min-width: 0; }
+.play-h { font-weight: 700; font-size: .95rem; color: #bfe9e2; }
+.play-num { font-size: clamp(2rem, 6vw, 2.8rem); font-weight: 800; line-height: 1.1; color: #fff; font-variant-numeric: tabular-nums; margin: 4px 0; }
+.play-num small { font-size: 1.1rem; font-weight: 600; color: #bfe9e2; }
+.play-sub { font-size: .88rem; color: #cfe3ee; }
+.play-sub .gain { color: #5eead4; }
+.play-chart { width: 100%; height: 110px; margin: 10px 0 6px; display: block; }
+.play-ctl { margin-top: 8px; }
+.play-ctl label { display: block; font-size: .86rem; color: #cfe3ee; margin-bottom: 2px; }
+.play-ctl input[type=range] { width: 100%; accent-color: #2dd4bf; }
+.play-note { font-size: .74rem; color: #a9c2d4; margin: 10px 0 0; }
+
+.world-top { display: flex; justify-content: space-between; align-items: center; }
+.ring { position: relative; width: 62px; height: 62px; flex: none; }
+.ring svg { width: 100%; height: 100%; transform: rotate(90deg) scaleX(-1); }
+.ring circle { fill: none; stroke-width: 3.4; stroke-linecap: round; }
+.ring-bg { stroke: color-mix(in srgb, var(--w) 20%, var(--line)); }
+.ring-fg { stroke: var(--w); transition: stroke-dasharray .8s ease; }
+.ring-t { position: absolute; inset: 0; display: grid; place-items: center; font-weight: 800; font-size: .82rem; color: var(--strong); }
+
+.hub-head { display: flex; gap: 16px; align-items: center; padding: clamp(18px, 3vw, 28px); border-radius: 20px; color: #fff; margin-bottom: 4px; position: relative; overflow: hidden; }
+.hub-head h1 { margin: 0 0 4px; border: 0; padding: 0; color: #fff; display: block; }
+.hub-head p { margin: 0; color: rgba(255, 255, 255, .92); }
+.hub-head a { color: #fff; text-decoration: underline; }
+.hub-head .hh-ic { width: 64px; height: 64px; flex: none; display: grid; place-items: center; font-size: 2.2rem; border-radius: 18px; background: rgba(255, 255, 255, .18); }
+.hh-money { background: linear-gradient(135deg, #0b6b63, #0f9d8a 60%, #34d399 140%); }
+.hh-invest { background: linear-gradient(135deg, #1f3a8a, #3b6bd6 60%, #7aa2ff 140%); }
+.tg-money { --w: #0f9d8a; }
+.tg-invest { --w: #3b6bd6; }
+.tile-ic { background: color-mix(in srgb, var(--w, var(--gold-bg)) 16%, var(--card)); }
+.tile:hover { border-color: var(--w, var(--gold-bg)); }
+@media (max-width: 640px) { .level-links a { display: inline-block; padding: 9px 8px; min-height: 40px; } .hub-head { flex-direction: column; align-items: flex-start; } }

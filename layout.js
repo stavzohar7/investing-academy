@@ -45,10 +45,9 @@ Routes.home = function () {
       ? "תקציב, כרית ביטחון, חובות, פנסיה ותכנון קדימה. הבסיס שלפני כל השקעה."
       : "מניות, קרנות מדד, הערכת עסקים, סיכון ובניית תיק. אחרי שהבסיס מסודר.";
     return `<section class="card world world-${k}" aria-labelledby="w-${k}">
-      <div class="world-ic" aria-hidden="true">${SEC.icon}</div>
+      <div class="world-top"><div class="world-ic" aria-hidden="true">${SEC.icon}</div>${window.ringHtml ? ringHtml(pr.pct) : ""}</div>
       <h2 id="w-${k}">${SEC.name}</h2>
       <p class="muted">${txt}</p>
-      <div class="progress" aria-hidden="true"><div style="width:${pr.pct * 100}%"></div></div>
       <p class="small muted">${pr.done} מתוך ${pr.total} שיעורים${nx ? ` · הבא: ${esc(nx.title)}` : ""}</p>
       <div class="row"><a class="btn" href="${SEC.hub}">${k === "money" ? "לניהול כסף ←" : "להשקעות ←"}</a></div></section>`;
   };
@@ -66,7 +65,7 @@ Routes.home = function () {
       </div>
       <p class="small mt"><a href="#start">🚀 לא בטוחים? תוכנית אישית</a></p>
     </div>
-    <blockquote class="quote">"${q[0]}"<span class="who">— ${q[1]}</span></blockquote>
+    ${window.heroPlayHtml ? heroPlayHtml() : `<blockquote class="quote">"${q[0]}"<span class="who">— ${q[1]}</span></blockquote>`}
   </section>
 
   <h2>שני עולמות, כל אחד לעצמו</h2>
@@ -94,6 +93,7 @@ Routes.home = function () {
     </div>
   </details>`;
 
+  if (window.initHeroPlay) initHeroPlay();
   if (window.financeReminder) financeReminder($("#finReminder"));
   if (window.healthReminder) healthReminder($("#finReminder"));
   if (window.quarterReminder) quarterReminder($("#finReminder"));
