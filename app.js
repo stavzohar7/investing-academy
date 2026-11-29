@@ -143,7 +143,7 @@ const Routes = {};
 // קבוצות עמודים: כל קבוצה מופיעה כפריט אחד בתפריט הראשי, עם תפריט משנה
 const PAGE_GROUPS = [
   { nav: "practice", label: "תרגול", pages: [["practice", "🧠 אימון יומי"], ["scenarios", "🤔 מה באפט היה עושה?"], ["detective", "🕵️ בלש הדוחות"], ["style", "🧬 איזה סגנון אתה?"], ["lab", "🧪 מעבדת תרגול"], ["timemachine", "🕰️ מכונת הזמן"], ["glossary/cards", "🃏 כרטיסיות"]] },
-  { nav: "tools", label: "כלים", pages: [["health", "🩺 בדיקת בריאות פיננסית"], ["challenge", "🏁 אתגר 30 יום"], ["charter", "📜 החוקה האישית שלי"], ["lifegame", "🎲 תרחישי חיים"], ["tools", "🧮 מחשבונים"], ["watchlist", "👁️ רשימת מעקב"], ["checklist", "✅ צ'קליסט באפט"], ["simulator", "🎯 סימולטור סווינג"], ["portfolio", "💼 מבחן קיצון לתיק"], ["money", "💰 ניהול כסף"], ["journal", "📓 יומן מסחר"]] },
+  { nav: "tools", label: "כלים", pages: [["health", "🩺 בדיקת בריאות פיננסית"], ["challenge", "🏁 אתגר 30 יום"], ["money", "💰 ניהול כסף"], ["charter", "📜 החוקה האישית שלי"], ["lifegame", "🎲 תרחישי חיים"], ["portfolio", "💼 מבחן קיצון לתיק"], ["tools", "🧮 מחשבונים"], ["watchlist", "👁️ רשימת מעקב"], ["checklist", "✅ צ'קליסט באפט"], ["simulator", "🎯 סימולטור סווינג"], ["journal", "📓 יומן מסחר"]] },
   { nav: "library", label: "ידע", pages: [["library", "📚 ספרייה"], ["timeline", "📜 ציר הזמן"], ["formulas", "📐 דף נוסחאות"], ["glossary", "📖 מילון"], ["faq", "❓ שאלות נפוצות"], ["sitemap", "🧭 מפת האתר"]] }
 ];
 const groupOf = (page, h) => PAGE_GROUPS.find(g => g.pages.some(p => p[0] === h || p[0] === page));
@@ -168,6 +168,7 @@ function router() {
   $("#subnav").innerHTML = grp
     ? `<nav class="subnav" aria-label="${grp.label}">${grp.pages.map(p => `<a href="#${p[0]}" ${p === cur ? 'aria-current="page"' : ""}>${p[1]}</a>`).join("")}</nav>`
     : "";
+  { const cs = document.querySelector(".subnav a[aria-current]"), sn = document.querySelector(".subnav"); if (cs && sn && sn.scrollWidth > sn.clientWidth) sn.scrollLeft += cs.getBoundingClientRect().left + cs.offsetWidth / 2 - (sn.getBoundingClientRect().left + sn.clientWidth / 2); }
   updateRankChip();
   window.scrollTo(0, 0);
   if (!firstRoute) app().focus({ preventScroll: true });

@@ -368,11 +368,11 @@ MV.horizon = function (el) {
       const kind = y <= 3 ? ["קצר", v.rS, "בדרך כלל כלים יציבים ונזילים, לא מניות"] : y <= 10 ? ["בינוני", v.rM, "שילוב: חלק יציב וחלק שמסכן ירידה זמנית"] : ["ארוך", v.rL, "אפשר לשקול נכסים תנודתיים, עם הבנה שהערך ישתנה בדרך"];
       const r = kind[1] / 100 / 12, dep = r ? a * r / (Math.pow(1 + r, n) - 1) : a / n;
       total += dep;
-      return `<tr><th scope="row">${names[i - 1]}</th><td>${fmt(a)} ₪ בעוד ${fmt(y, 1)} שנים</td><td>${kind[0]} (${fmt(kind[1], 1)}%)</td><td><b>${fmt(dep)} ₪</b></td><td class="small">${kind[2]}</td></tr>`;
+      return `<div class="goal-res"><div class="goal-res-h"><b>${names[i - 1]}</b><span class="small muted">${fmt(a)} ₪ בעוד ${fmt(y, 1)} שנים · אופק ${kind[0]} (${fmt(kind[1], 1)}%)</span></div><div class="goal-res-n">${fmt(dep)} <span class="small">₪ בחודש</span></div><div class="small muted">${kind[2]}</div></div>`;
     }).join("");
     document.getElementById("mhRes").innerHTML = `
-      <div class="table-wrap"><table><caption class="sr-only">הפקדה חודשית לכל מטרה</caption><thead><tr><th scope="col">מטרה</th><th scope="col">יעד</th><th scope="col">אופק</th><th scope="col">הפקדה חודשית</th><th scope="col">סוג כלי (לימודי)</th></tr></thead><tbody>${rows}</tbody></table></div>
-      <p>סך ההפקדות החודשיות לכל המטרות: <b>${fmt(total)} ₪</b></p>
+      <div class="goal-total"><span class="small muted">סך ההפקדות החודשיות לכל המטרות</span><b>${fmt(total)} ₪</b></div>
+      ${rows}
       <p class="small muted">אם הסכום גבוה מהיכולת שלכם, מקצרים את הרשימה או מאריכים אופק לפי סדר חשיבות. כרית ביטחון וחוב יקר קודמים לכל השאר. החישוב פשוט: תשואה קבועה ומוזנת על ידכם, בלי מס, אינפלציה ודמי ניהול; בפועל התשואה משתנה ואינה מובטחת. התוכן לימודי ואינו ייעוץ השקעות או מס.</p>`;
   };
   ["a1", "y1", "a2", "y2", "a3", "y3", "a4", "y4"].forEach(k => document.getElementById("mh" + k).addEventListener("input", calc));

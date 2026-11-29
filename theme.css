@@ -169,3 +169,14 @@ html.a11y-still .avatar.talk { animation: none; }
 @media (max-width: 480px) { .tile-grid { gap: 8px; } .tile { padding: 12px; } }
 @media (min-width: 640px) { .health-banner { flex-wrap: nowrap; } }
 @media (prefers-reduced-motion: reduce) { .tile { transition: none; } .tile:hover { transform: none; } }
+
+/* תפריט משנה בנייד: שורה אחת עם גלילה אופקית */
+@media (max-width: 640px) { .subnav { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin; } .subnav a { white-space: nowrap; flex: 0 0 auto; } }
+
+/* כרטיסי תוצאה לכלי האופק */
+.goal-total { display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; margin-bottom: 10px; border-radius: var(--radius); background: color-mix(in srgb, var(--gold-bg) 14%, var(--card)); border: 1px solid var(--gold-bg); }
+.goal-total b { font-size: 1.8rem; color: var(--strong); line-height: 1.1; }
+.goal-res { padding: 12px 14px; margin-bottom: 8px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card2); }
+.goal-res-h { display: flex; flex-direction: column; gap: 2px; margin-bottom: 4px; }
+.goal-res-n { font-size: 1.5rem; font-weight: 800; color: var(--gold); line-height: 1.2; }
+.goal-res-n .small { font-weight: 400; color: var(--muted); }
