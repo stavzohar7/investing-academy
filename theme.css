@@ -180,3 +180,10 @@ html.a11y-still .avatar.talk { animation: none; }
 .goal-res-h { display: flex; flex-direction: column; gap: 2px; margin-bottom: 4px; }
 .goal-res-n { font-size: 1.5rem; font-weight: 800; color: var(--gold); line-height: 1.2; }
 .goal-res-n .small { font-weight: 400; color: var(--muted); }
+
+/* סולם הכסף */
+.ladder { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.rung { border-inline-start: 5px solid var(--line); }
+.rung.now { border-color: var(--gold-bg); border-inline-start-color: var(--gold-bg); box-shadow: 0 0 0 2px color-mix(in srgb, var(--gold-bg) 30%, transparent); }
+.rung.done { opacity: .85; border-inline-start-color: #2e9e6b; }
+.rung-h { display: flex; gap: 8px; align-items: center; margin-bottom: 6px; font-size: 1.05rem; }

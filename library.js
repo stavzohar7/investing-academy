@@ -96,7 +96,7 @@ Routes.library = function () {
         <b class="small">רעיונות מרכזיים:</b>
         <ul class="small">${b.ideas.map(x => `<li>${x}</li>`).join("")}</ul>
         ${b.read ? `<p class="small">💡 ${b.read}</p>` : ""}
-        <div class="row small">השיעורים באפליקציה: ${b.learn.map(id => `<a href="#lesson/${id}">${esc(lessonTitle(id))}</a>`).join(" · ")}</div>
+        ${(() => { const ls = b.learn.filter(id => ALL_LESSONS().some(x => x.id === resolveLessonId(id))); return ls.length ? `<div class="row small">השיעורים באפליקציה: ${ls.map(id => `<a href="#lesson/${id}">${esc(lessonTitle(id))}</a>`).join(" · ")}</div>` : ""; })()}
         <label class="row mt" style="cursor:pointer"><input type="checkbox" data-book="${esc(b.en)}" ${read ? "checked" : ""}/> קראתי את הספר</label>
       </article>`;
     }).join("");
