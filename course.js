@@ -57,12 +57,12 @@ Routes.level = function (id, mode) {
   const ex = lvExamScore(id);
   const tasks = State.data.tasks = State.data.tasks || {};
   const tk = tasks[id] = tasks[id] || { checks: {}, notes: "" };
-  document.title = `שלב ${i + 1}: ${lv.title} — אקדמיית המשקיע`;
+  document.title = `שלב ${lvNo(id)}: ${lv.title} — אקדמיית המשקיע`;
   app().innerHTML = `
-    <nav class="small muted" aria-label="מיקום"><a href="#path">מסלול</a> › שלב ${i + 1}</nav>
+    <nav class="small muted" aria-label="מיקום"><a href="${SECTIONS[sectionOfLevel(id)].hub}">${SECTIONS[sectionOfLevel(id)].icon} ${SECTIONS[sectionOfLevel(id)].name}</a> › <a href="${SECTIONS[sectionOfLevel(id)].path}">${SECTIONS[sectionOfLevel(id)].pathName}</a> › שלב ${lvNo(id)}</nav>
     <section class="card hero-level" aria-labelledby="lvH">
       <div class="row"><span style="font-size:2.6rem" aria-hidden="true">${lv.icon}</span>
-        <div><div class="small muted">${(partOfLevel(id) || {}).title || ""} · שלב ${i + 1} מתוך ${window.CURRICULUM.length}</div><h1 id="lvH" style="margin:0">${esc(lv.title)}</h1></div></div>
+        <div><div class="small muted">${(partOfLevel(id) || {}).title || ""} · שלב ${lvNo(id)} מתוך ${lvCount(id)}</div><h1 id="lvH" style="margin:0">${esc(lv.title)}</h1></div></div>
       <p class="mt" style="font-size:1.08rem">${M.why}</p>
       <div class="row"><span class="pill">📘 ${lv.lessons.length} שיעורים</span><span class="pill">⏱ כ-${Math.round(mins / 5) * 5} דקות קריאה</span><span class="pill">✅ ${done}/${lv.lessons.length} הושלמו</span>
         ${ex != null ? `<span class="pill ${ex >= 80 ? "green" : ""}">📝 מבחן שלב: ${ex}%</span>` : ""}</div>
@@ -98,8 +98,8 @@ Routes.level = function (id, mode) {
     </section>
 
     <div class="row mt">
-      ${i > 0 ? `<a class="btn ghost" href="#level/${window.CURRICULUM[i - 1].id}">→ השלב הקודם</a>` : ""}<span class="spacer"></span>
-      ${i < window.CURRICULUM.length - 1 ? `<a class="btn ghost" href="#level/${window.CURRICULUM[i + 1].id}">השלב הבא ←</a>` : ""}
+      ${lvNo(id) > 1 ? `<a class="btn ghost" href="#level/${sectionLevels(id)[lvNo(id) - 2].id}">→ השלב הקודם</a>` : ""}<span class="spacer"></span>
+      ${lvNo(id) < lvCount(id) ? `<a class="btn ghost" href="#level/${sectionLevels(id)[lvNo(id)].id}">השלב הבא ←</a>` : ""}
     </div>`;
 
   $$("[data-tchk]").forEach(c => c.onchange = () => { tk.checks[c.dataset.tchk] = c.checked; State.save(); if (M.task.check.every((_, k) => tk.checks[k])) toast("🛠️ המשימה המעשית הושלמה!"); });
@@ -107,12 +107,13 @@ Routes.level = function (id, mode) {
 };
 
 function levelExam(lv, i) {
+  const id = lv.id;
   const pool = lv.lessons.flatMap(l => l.quiz.map(q => ({ q, l })));
   const qs = pool.sort(() => Math.random() - 0.5).slice(0, Math.min(10, pool.length));
-  document.title = `מבחן שלב ${i + 1} — אקדמיית המשקיע`;
+  document.title = `מבחן שלב ${lvNo(id)} — אקדמיית המשקיע`;
   app().innerHTML = `
-    <nav class="small muted" aria-label="מיקום"><a href="#path">מסלול</a> › <a href="#level/${lv.id}">שלב ${i + 1}</a> › מבחן</nav>
-    <h1>📝 מבחן שלב ${i + 1}: ${esc(lv.title)}</h1>
+    <nav class="small muted" aria-label="מיקום"><a href="${SECTIONS[sectionOfLevel(id)].path}">${SECTIONS[sectionOfLevel(id)].pathName}</a> › <a href="#level/${lv.id}">שלב ${lvNo(id)}</a> › מבחן</nav>
+    <h1>📝 מבחן שלב ${lvNo(id)}: ${esc(lv.title)}</h1>
     <p class="muted">${qs.length} שאלות. ענה על כולן, ואז תקבל ציון והסברים. ציון עובר: 80%.</p>
     <form id="lvExam">
       ${qs.map((x, k) => {
@@ -205,7 +206,7 @@ Routes.capstone = function () {
 };
 
 // ===================== תעודות (גרסה מלאה: שלב + קורס) =====================
-const courseEligible = () => ALL_LESSONS().every(l => l.id in State.data.done) && State.data.done["l7-5"] >= 80;
+const courseEligible = () => ALL_LESSONS().filter(l => sectionOfLevel(l.levelId) === "invest").every(l => l.id in State.data.done) && State.data.done["l7-5"] >= 80;
 
 Routes.certificate = function (id) {
   const isCourse = id === "course";
@@ -213,7 +214,7 @@ Routes.certificate = function (id) {
   if (!isCourse && !lv) return go("path");
   const missing = [];
   if (isCourse) {
-    const left = ALL_LESSONS().filter(l => !(l.id in State.data.done)).length;
+    const left = ALL_LESSONS().filter(l => sectionOfLevel(l.levelId) === "invest" && !(l.id in State.data.done)).length;
     if (left) missing.push(`להשלים עוד ${left} שיעורים`);
     if (!(State.data.done["l7-5"] >= 80)) missing.push(`לעבור את <a href="#lesson/l7-5">מבחן הגמר</a> ב-80% ומעלה`);
     if (!capDone()) missing.push(`להשלים את <a href="#capstone">פרויקט הגמר</a>`);

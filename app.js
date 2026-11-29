@@ -31,7 +31,7 @@ const inTrack = levelId => !(TRACKS[State.data.track] || TRACKS.all).skip.includ
 
 const levelNum = id => window.CURRICULUM.findIndex(l => l.id === id) + 1;
 const ALL_LESSONS = () => window.CURRICULUM.flatMap((l, li) => l.lessons.map((x, xi) =>
-  Object.assign({ levelId: l.id, levelTitle: l.title, levelIcon: l.icon, levelNo: li + 1, lessonNo: xi + 1 }, x)));
+  Object.assign({ levelId: l.id, levelTitle: l.title, levelIcon: l.icon, levelNo: (typeof sectionLevels === 'function' ? sectionLevels(l.id).findIndex(q => q.id === l.id) + 1 : li + 1), lessonNo: xi + 1 }, x)));
 
 // דרגות לפי אחוז השיעורים שהושלמו
 const RANKS = [
@@ -142,12 +142,12 @@ function setupPrefs() {
 const Routes = {};
 // קבוצות עמודים: כל קבוצה מופיעה כפריט אחד בתפריט הראשי, עם תפריט משנה
 const PAGE_GROUPS = [
-  { nav: "practice", label: "תרגול", pages: [["practice", "🧠 אימון יומי"], ["style", "🧬 איזה סגנון אתה?"], ["lab", "🧪 מעבדת תרגול"], ["timemachine", "🕰️ מכונת הזמן"], ["glossary/cards", "🃏 כרטיסיות"]] },
-  { nav: "tools", label: "כלים", pages: [["health", "🩺 בדיקת בריאות פיננסית"], ["ladder", "🪜 סולם הכסף"], ["quarter", "🗓️ בדיקת רבעון"], ["challenge", "🏁 אתגר 30 יום"], ["money", "💰 ניהול כסף"], ["charter", "📜 החוקה האישית שלי"], ["lifegame", "🎲 תרחישי חיים"], ["portfolio", "💼 מבחן קיצון לתיק"], ["tools", "🧮 מחשבונים"], ["journal", "📓 יומן מסחר"]] },
-  { nav: "library", label: "ידע", pages: [["library", "📚 ספרייה"], ["timeline", "📜 ציר הזמן"], ["formulas", "📐 דף נוסחאות"], ["glossary", "📖 מילון"], ["faq", "❓ שאלות נפוצות"], ["sitemap", "🧭 מפת האתר"]] }
+  { nav: "moneyhub", label: "ניהול כסף", pages: [["moneyhub", "🏠 סקירה"], ["health", "🩺 בדיקת בריאות"], ["ladder", "🪜 סולם הכסף"], ["challenge", "🏁 אתגר 30 יום"], ["quarter", "🗓️ בדיקת רבעון"], ["finance", "💸 התנהלות כספית"], ["money", "💰 תקציב וחובות"], ["youth", "🎓 מסלול 12 חודשים"], ["lifegame", "🎲 תרחישי חיים"], ["path/money", "🗺️ השיעורים"]] },
+  { nav: "investhub", label: "השקעות ומניות", also: ["risk", "assets", "compare", "portfolio", "timemachine", "style", "lab", "formulas", "timeline", "journal", "checklist", "watchlist", "simulator", "detective", "scenarios", "youthplan", "capstone", "watch", "charter"], pages: [["investhub", "🏠 סקירה"], ["path", "🗺️ השיעורים"], ["tools", "🧮 מחשבונים"], ["charter", "📜 החוקה שלי"], ["practice", "🧠 תרגול"], ["weekly", "📰 ניתוח שבועי"], ["news", "🗞️ חדשות"], ["library", "📚 ספרייה"], ["glossary", "📖 מילון"]] },
+  { nav: "sitemap", label: "עוד", also: [], pages: [["sitemap", "🧭 מפת האתר"], ["progress", "📊 ההתקדמות שלי"], ["faq", "❓ שאלות נפוצות"], ["about", "🛡️ אמינות ותיקונים"], ["accessibility", "♿ נגישות"]] }
 ];
-const groupOf = (page, h) => PAGE_GROUPS.find(g => g.pages.some(p => p[0] === h || p[0] === page));
-const TITLES = { home: "בית", path: "מסלול לימוד", tools: "כלים", simulator: "סימולטור סווינג", checklist: "צ'קליסט באפט", journal: "יומן מסחר", glossary: "מילון" };
+const groupOf = (page, h) => PAGE_GROUPS.find(g => g.pages.some(p => p[0] === h)) || PAGE_GROUPS.find(g => g.pages.some(p => p[0] === page) || (g.also || []).includes(page));
+const TITLES = { home: "בית", path: "מסלול לימוד", tools: "מחשבונים", simulator: "סימולטור סווינג", checklist: "צ'קליסט באפט", journal: "יומן מסחר", glossary: "מילון" };
 // קישורים לשיעורים שהוסרו (למשל מניתוחים שבועיים שנוצרו קודם) נעלמים במקום להוביל לשום מקום
 function pruneDeadLessonLinks(root) {
   if (!root || !window.CURRICULUM) return;
@@ -166,7 +166,11 @@ function router() {
   const [page, ...rest] = h.split("/");
   if ((page === "lesson" || page === "present") && window.LESSON_ALIAS && window.LESSON_ALIAS[rest[0]]) { rest[0] = window.LESSON_ALIAS[rest[0]]; history.replaceState(null, "", "#" + page + "/" + rest[0]); }
   const grp = groupOf(page, h);
-  const navPage = page === "lesson" ? "path" : grp ? grp.nav : page;
+  const lessonSection = () => { const L = ALL_LESSONS().find(x => x.id === (window.resolveLessonId ? resolveLessonId(rest[0]) : rest[0])); return L ? sectionOfLevel(L.levelId) : "invest"; };
+  const navPage = (page === "lesson" || page === "present") ? SECTIONS[lessonSection()].hub.slice(1)
+    : (page === "level" || page === "certificate") && rest[0] && rest[0] !== "course" ? SECTIONS[sectionOfLevel(rest[0])].hub.slice(1)
+    : page === "path" ? (rest[0] === "money" ? "moneyhub" : "investhub")
+    : grp ? grp.nav : page;
   $$(".nav a, .bottom-nav a").forEach(a => a.dataset.page === navPage ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   $("#mainNav").classList.remove("open"); $("#menuBtn").setAttribute("aria-expanded", "false"); $("#menuBtn").textContent = "☰";
   if (window.speechSynthesis) speechSynthesis.cancel();
@@ -203,9 +207,12 @@ function resetProgress() {
 
 // ---------- LESSON ----------
 Routes.lesson = function (id) {
-  const lessons = ALL_LESSONS();
+  const all = ALL_LESSONS();
+  const found = all.find(l => l.id === id);
+  if (!found) return go("path");
+  const sec = sectionOfLevel(found.levelId), SEC = SECTIONS[sec];
+  const lessons = all.filter(l => sectionOfLevel(l.levelId) === sec);
   const idx = lessons.findIndex(l => l.id === id);
-  if (idx < 0) return go("path");
   const L = lessons[idx];
   const level = window.CURRICULUM.find(l => l.id === L.levelId);
   const prev = lessons[idx - 1], next = lessons[idx + 1];
@@ -214,7 +221,7 @@ Routes.lesson = function (id) {
   app().innerHTML = `
   <div class="lesson-wrap">
     <article class="card" aria-labelledby="lessonTitle">
-      <nav class="small muted" aria-label="מיקום"><a href="#path">מסלול</a> › <a href="#level/${level.id}">שלב ${L.levelNo}: ${esc(level.title)}</a></nav>
+      <nav class="small muted" aria-label="מיקום"><a href="${SEC.hub}">${SEC.icon} ${SEC.name}</a> › <a href="${SEC.path}">${SEC.pathName}</a> › <a href="#level/${level.id}">שלב ${L.levelNo}: ${esc(level.title)}</a></nav>
       <h1 id="lessonTitle">${esc(L.title)}</h1>
       <div class="row mb">
         <span class="pill">⏱ ${L.minutes} דקות</span><span class="pill">שיעור ${L.levelNo}.${L.lessonNo} · ${idx + 1} מתוך ${lessons.length}</span>

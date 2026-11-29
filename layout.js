@@ -36,10 +36,22 @@ function termCard() {
 Routes.home = function () {
   const lessons = ALL_LESSONS();
   const doneN = Object.keys(State.data.done).length;
-  const next = nextLesson();
   const q = QUOTES[new Date().getDate() % QUOTES.length];
   const r = currentRank(), st = streak();
   const due = window.dueCount ? dueCount() : 0;
+  const world = k => {
+    const pr = sectionProgress(k), nx = sectionNext(k), SEC = SECTIONS[k];
+    const txt = k === "money"
+      ? "תקציב, כרית ביטחון, חובות, פנסיה ותכנון קדימה. הבסיס שלפני כל השקעה."
+      : "מניות, קרנות מדד, הערכת עסקים, סיכון ובניית תיק. אחרי שהבסיס מסודר.";
+    return `<section class="card world world-${k}" aria-labelledby="w-${k}">
+      <div class="world-ic" aria-hidden="true">${SEC.icon}</div>
+      <h2 id="w-${k}">${SEC.name}</h2>
+      <p class="muted">${txt}</p>
+      <div class="progress" aria-hidden="true"><div style="width:${pr.pct * 100}%"></div></div>
+      <p class="small muted">${pr.done} מתוך ${pr.total} שיעורים${nx ? ` · הבא: ${esc(nx.title)}` : ""}</p>
+      <div class="row"><a class="btn" href="${SEC.hub}">${k === "money" ? "לניהול כסף ←" : "להשקעות ←"}</a></div></section>`;
+  };
 
   app().innerHTML = `
   <a class="card health-banner" href="#health"><span aria-hidden="true" style="font-size:1.8rem">🩺</span><span><b>בדיקת בריאות פיננסית: 3 דקות, ציון ושלושה צעדים להתחלה</b><br><span class="small muted">10 שאלות על כרית ביטחון, חובות, תקציב, פנסיה ותכנון. נשמר בדפדפן שלכם בלבד.</span></span><span class="btn small">לבדיקה ←</span></a>
@@ -47,15 +59,18 @@ Routes.home = function () {
   <section class="card hero" aria-labelledby="heroTitle">
     <div>
       <h1 id="heroTitle">לנהל כסף נכון ולהתחיל <span>להשקיע, צעד אחר צעד</span></h1>
-      <p class="muted">קורס חינמי בעברית, מאפס, במיוחד לצעירים ולרווקים: קודם <b>יסודות הכסף</b> (תקציב, כרית ביטחון, חובות), ואז <b>השקעה לטווח ארוך</b> — עם תרגול, כלים ובדיקת בריאות פיננסית.</p>
+      <p class="muted">קורס חינמי בעברית, מאפס, במיוחד לצעירים ולרווקים. באתר שני עולמות נפרדים: <b>ניהול כסף אישי</b> (הבסיס) ו<b>השקעות ומניות</b> (אחרי שהבסיס מסודר). בוחרים איפה להתחיל.</p>
       <div class="row mt">
-        <a class="btn" href="#lesson/${next.id}">${doneN ? "המשך ללמוד ←" : "התחל מאפס ←"}</a>
-        ${State.data.profile ? `<a class="btn ghost" href="#path">למסלול המלא</a>` : `<a class="btn ghost" href="#start">🚀 תוכנית אישית</a>`}
+        <a class="btn" href="#moneyhub">💰 לסדר את הכסף</a>
+        <a class="btn" href="#investhub">📈 ללמוד להשקיע</a>
       </div>
-      <p class="small muted mt">השיעור הבא: <b>${next.levelIcon} ${esc(next.title)}</b></p>
+      <p class="small mt"><a href="#start">🚀 לא בטוחים? תוכנית אישית</a></p>
     </div>
     <blockquote class="quote">"${q[0]}"<span class="who">— ${q[1]}</span></blockquote>
   </section>
+
+  <h2>שני עולמות, כל אחד לעצמו</h2>
+  <div class="worlds">${world("money")}${world("invest")}</div>
 
   <div class="stats-strip" role="group" aria-label="ההתקדמות שלי">
     <a href="#progress"><b>${doneN}/${lessons.length}</b><span>שיעורים</span></a>
@@ -70,31 +85,15 @@ Routes.home = function () {
     ${termCard()}
   </div>
 
-  <h2>🧰 כלים להתחלה</h2>
-  <h3 class="tile-h">לסדר את הכסף</h3>
-  <div class="tile-grid"><a class="tile" href="#health"><span class="tile-ic" aria-hidden="true">🩺</span><b>בדיקת בריאות</b><span class="small muted">ציון ושלושה צעדים להתחלה</span></a><a class="tile" href="#ladder"><span class="tile-ic" aria-hidden="true">🪜</span><b>סולם הכסף</b><span class="small muted">באיזה שלב אני?</span></a><a class="tile" href="#challenge"><span class="tile-ic" aria-hidden="true">🏁</span><b>אתגר 30 יום</b><span class="small muted">משימה קטנה ביום</span></a><a class="tile" href="#finance"><span class="tile-ic" aria-hidden="true">💸</span><b>התנהלות כספית</b><span class="small muted">תמונת מצב ותוכנית</span></a><a class="tile" href="#money"><span class="tile-ic" aria-hidden="true">💰</span><b>תקציב וחובות</b><span class="small muted">לאן הכסף הולך</span></a><a class="tile" href="#money/delay"><span class="tile-ic" aria-hidden="true">⏳</span><b>עלות ההמתנה</b><span class="small muted">כמה עולה לדחות חיסכון</span></a><a class="tile" href="#money/hours"><span class="tile-ic" aria-hidden="true">⏱️</span><b>מחיר בשעות</b><span class="small muted">כמה שעות עבודה עולה קנייה</span></a><a class="tile" href="#youth"><span class="tile-ic" aria-hidden="true">🎓</span><b>מסלול 12 חודשים</b><span class="small muted">צעד אחר צעד לצעירים</span></a></div>
-  <h3 class="tile-h">להתחיל להשקיע</h3>
-  <div class="tile-grid"><a class="tile" href="#charter"><span class="tile-ic" aria-hidden="true">📜</span><b>החוקה שלי</b><span class="small muted">כללי השקעה מראש</span></a><a class="tile" href="#risk"><span class="tile-ic" aria-hidden="true">🧪</span><b>סבלנות לסיכון</b><span class="small muted">יכולת מול נכונות</span></a><a class="tile" href="#assets"><span class="tile-ic" aria-hidden="true">🧱</span><b>בניית תיק</b><span class="small muted">במה להתמקד</span></a><a class="tile" href="#compare"><span class="tile-ic" aria-hidden="true">⚖️</span><b>השוואת עלויות</b><span class="small muted">קרנות וברוקרים</span></a><a class="tile" href="#tools"><span class="tile-ic" aria-hidden="true">🧮</span><b>מחשבוני השקעה</b><span class="small muted">ריבית דריבית ועוד</span></a><a class="tile" href="#timemachine"><span class="tile-ic" aria-hidden="true">🕰️</span><b>מכונת הזמן</b><span class="small muted">האם הייתם שורדים משבר?</span></a><a class="tile" href="#lifegame"><span class="tile-ic" aria-hidden="true">🎲</span><b>תרחישי חיים</b><span class="small muted">מה הייתם עושים?</span></a><a class="tile tile-more" href="#sitemap"><span class="tile-ic" aria-hidden="true">🧭</span><b>כל האתר</b><span class="small muted">מפת האתר המלאה</span></a></div>
-
-  <h2>🗺️ הדרך שלך — ${PARTS.length} חלקים</h2>
-  <p class="small muted">מהיסודות והתקציב, דרך השקעה לטווח ארוך, ועד הערכת עסקים. לחץ על חלק כדי להמשיך מהשיעור הבא בו.</p>
-  <div class="parts-grid">${PARTS.map(partCard).join("")}</div>
-
-  <h2 class="mt">📡 מהשוק</h2>
-  <p class="small muted">חומר להעשרה אחרי שהיסודות במקום: ניתוח שבועי וחדשות. אינו המלצה לקנות או למכור.</p>
-  <div class="today-row mb"><div id="weeklyTeaser"></div><div id="newsTeaser"></div></div>
-
   <details class="card mt">
     <summary>⚙️ התאמת מסלול הלימוד${State.data.track !== "all" ? ` · נבחר: ${TRACKS[State.data.track].name}` : ""}</summary>
-    <p class="small muted mt">המסלול קובע אילו שלבים מסומנים כ"שלך" ומה "השיעור הבא". תמיד אפשר ללמוד הכול.</p>
+    <p class="small muted mt">המסלול קובע אילו שלבים מסומנים כ"שלך" ומה "השיעור הבא" בעולם ההשקעות. תמיד אפשר ללמוד הכול.</p>
     <div class="track-grid" role="group" aria-label="בחירת מסלול לימוד">
       ${Object.entries(TRACKS).map(([k, t]) => `<button type="button" class="track" data-track="${k}" aria-pressed="${State.data.track === k}">
         <span aria-hidden="true" style="font-size:1.5rem">${t.icon}</span><b>${t.name}</b><span class="small muted">${t.desc}</span></button>`).join("")}
     </div>
   </details>`;
 
-  if (window.weeklyTeaser) weeklyTeaser($("#weeklyTeaser"));
-  if (window.newsTeaser) newsTeaser($("#newsTeaser"));
   if (window.financeReminder) financeReminder($("#finReminder"));
   if (window.healthReminder) healthReminder($("#finReminder"));
   if (window.quarterReminder) quarterReminder($("#finReminder"));
@@ -106,33 +105,38 @@ Routes.home = function () {
 };
 
 // ===================== מסלול הלימוד =====================
-Routes.path = function () {
+Routes.path = function (sec) {
+  const section = sec === "money" ? "money" : "invest", SEC = SECTIONS[section];
+  const PS = PARTS.filter(p => p.section === section), secLevelIds = PS.flatMap(p => p.levels);
+  const secLessons = ALL_LESSONS().filter(l => secLevelIds.includes(l.levelId));
   const track = TRACKS[State.data.track];
   app().innerHTML = `
-    <h1>🗺️ מסלול הלימוד</h1>
-    <p class="muted">${PARTS.length} חלקים · ${window.CURRICULUM.length} שלבים · ${ALL_LESSONS().length} שיעורים. שיעור נחשב שהושלם כשעוברים את הבוחן ב-70% ומעלה. מסלול נוכחי: <b>${track.icon} ${track.name}</b> (<a href="#home">שינוי</a>)</p>
+    <h1>${SEC.icon} ${SEC.pathName}</h1>
+    ${sectionChips(section)}
+    <p class="muted">${PS.length} חלקים · ${secLevelIds.length} שלבים · ${secLessons.length} שיעורים. שיעור נחשב שהושלם כשעוברים את הבוחן ב-70% ומעלה. מסלול נוכחי: <b>${track.icon} ${track.name}</b> (<a href="#home">שינוי</a>)</p>
     <div class="row mb">
       <div class="field" style="flex:1;min-width:240px">
-        <label for="pathSearch">חיפוש בכל השיעורים</label>
-        <input id="pathSearch" type="search" placeholder="למשל: ROIC, סטופ, דיבידנד, בועה..." autocomplete="off" />
+        <label for="pathSearch">חיפוש בשיעורי ${SEC.name}</label>
+        <input id="pathSearch" type="search" placeholder="${section === "money" ? "למשל: תקציב, ריבית, פנסיה, כרית..." : "למשל: ROIC, דיבידנד, קרן מדד, בועה..."}" autocomplete="off" />
       </div>
       <label class="row small" style="margin-top:22px;cursor:pointer"><input type="checkbox" id="onlyOpen" /> רק שיעורים שלא הושלמו</label>
     </div>
     <div class="row small mb"><button type="button" class="btn ghost small" id="openAll">פתח את כל השלבים</button><button type="button" class="btn ghost small" id="closeAll">סגור הכול</button>
-      <a class="btn ghost small" href="#capstone">🎓 פרויקט גמר ותעודה</a><a class="btn ghost small" href="#sitemap">🧭 מפת האתר</a></div>
+      ${section === "invest" ? '<a class="btn ghost small" href="#capstone">🎓 פרויקט גמר ותעודה</a>' : ""}<a class="btn ghost small" href="#sitemap">🧭 מפת האתר</a></div>
     <div id="searchOut" aria-live="polite"></div>
     <div id="levelsOut"></div>
     <div class="row mt"><span class="spacer"></span><button class="btn ghost small" type="button" onclick="resetProgress()">איפוס התקדמות</button></div>`;
 
   // השלב שבו ממשיכים (הראשון שיש בו שיעור שלא הושלם, במסלול הנוכחי)
-  const current = window.CURRICULUM.find(lv => inTrack(lv.id) && !lvLessonsDone(lv)) || window.CURRICULUM[0];
+  const secLevels = window.CURRICULUM.filter(lv => secLevelIds.includes(lv.id));
+  const current = secLevels.find(lv => inTrack(lv.id) && !lvLessonsDone(lv)) || secLevels[0];
 
   const drawLevels = (forceOpen) => {
     const only = $("#onlyOpen").checked;
-    const html = PARTS.map(p => {
+    const html = PS.map(p => {
       const pr = partProgress(p);
       const levels = p.levels.map(id => window.CURRICULUM.find(l => l.id === id)).map(lv => {
-        const i = window.CURRICULUM.indexOf(lv);
+        const i = lvNo(lv.id) - 1;
         const d = lv.lessons.filter(x => x.id in State.data.done).length;
         const items = lv.lessons.filter(ls => !only || !(ls.id in State.data.done));
         if (!items.length) return "";
@@ -164,7 +168,7 @@ Routes.path = function () {
     $("#levelsOut").innerHTML = html;
   };
 
-  const index = ALL_LESSONS().map(l => ({ l, text: stripHtml(l.body + " " + l.takeaways.join(" ")) }));
+  const index = secLessons.map(l => ({ l, text: stripHtml(l.body + " " + l.takeaways.join(" ")) }));
   const search = q => {
     q = q.trim();
     if (q.length < 2) { $("#searchOut").innerHTML = ""; return; }
@@ -187,14 +191,11 @@ Routes.path = function () {
 
 // ===================== מפת האתר =====================
 const SITEMAP = [
-  ["📚 ללמוד", [["🩺", "בדיקת בריאות פיננסית — ציון ושלושה צעדים", "health", "10 שאלות ואיפה כדאי להתחיל"], ["🪜", "סולם הכסף — באיזה שלב אני?", "ladder", "שבעה שלבים והצעד הבא"], ["🗓️", "בדיקת רבעון", "quarter", "טקס כספי של 20 דקות אחת לשלושה חודשים"], ["🏁", "אתגר 30 יום לסדר כלכלי", "challenge", "משימה קטנה ביום: תקציב, מנויים, חובות, כרית ומטרה"], ["📜", "החוקה האישית שלי", "charter", "כללי השקעה כתובים מראש, לפני שהשוק מלחיץ"], ["🎲", "תרחישי חיים", "lifegame", "החלטות כסף אמיתיות של צעירים, עם משוב"], ["🚀", "התחל כאן — תוכנית אישית", "start", "ארבע שאלות ותוכנית לימוד"], ["🗺️", "מסלול הלימוד", "path", "כל השלבים והשיעורים, לפי חלקים"], ["🎓", "פרויקט הגמר ותעודות", "capstone", "ניתוח מלא של חברה, ותעודות סיום"], ["📋", "סיכומי שלבים", "path", "נקודות המפתח של כל שלב, בעמוד אחד"]]],
-  ["🏢📉 ניתוח שבועי", [["🏠", "סקירת השבוע", "weekly/" + ((window.WEEKLY_MANIFEST || [])[0] || "") + "/overview", "מצב השוק ועשר המניות במבט אחד"], ["🏢", "ניתוח פונדמנטלי", "weekly/" + ((window.WEEKLY_MANIFEST || [])[0] || "") + "/fundamental", "שווי, חפיר ומחיר"], ["📉", "ניתוח טכני", "weekly/" + ((window.WEEKLY_MANIFEST || [])[0] || "") + "/technical", "מגמה, ממוצעים וסיכון"], ["🧩", "משולב", "weekly/" + ((window.WEEKLY_MANIFEST || [])[0] || "") + "/combined", "מתי העדשות מסכימות"], ["🔮", "תחזית ומחיר", "weekly/" + ((window.WEEKLY_MANIFEST || [])[0] || "") + "/outlook", "תרחישים ואזורי מרווח ביטחון"], ["📈", "כרטיס ביצועים ומכתבים", "weekly/scorecard", "כך נמדדים הניתוחים מול המדד"]]],
-  ["🎬 קורס מוקרן", [["🎬", "כל השיעורים כמצגת מוקרנת", "watch", "קריינות קולית וכתוביות — ללמוד בלי לקרוא"]]],
-  ["🗞️ חדשות", [["🗞️", "מהדורה יומית — חדשות ומניות", "news", "מה הזיז את וול סטריט, עם מקורות וסימון למה שלא אומת"]]],
-  ["🧠 לתרגל", [["🧠", "אימון יומי", "practice", "חזרה מרווחת"], ["🧬", "איזה סגנון משקיע אתה?", "style", "שאלון קצר להיכרות עם עצמך"], ["🧪", "מעבדת תרגול", "lab", "חישובים על דוחות"], ["🕰️", "מכונת הזמן", "timemachine", "האם היית שורד משבר?"], ["🃏", "כרטיסיות מונחים", "glossary/cards", "משחק זיכרון"]]],
-  ["🧰 כלים", [["🧮", "מחשבונים", "tools", "DCF, פוזיציה, יחסים, ריבית דריבית, עצמאות כלכלית"], ["👁️", "רשימת מעקב ותזות", "watchlist", "כתוב תזה לפני הקנייה"], ["✅", "צ'קליסט באפט", "checklist", "ניתוח חברה צעד אחר צעד"], ["📓", "יומן מסחר", "journal", "תיעוד ותוחלת"]]],
-  ["📖 ידע", [["📚", "ספריית המשקיע", "library", "15 ספרים"], ["📜", "ציר הזמן של השווקים", "timeline", "400 שנה של בועות וקריסות"], ["📐", "דף נוסחאות", "formulas", "כל הנוסחאות במקום אחד"], ["📖", "מילון מונחים", "glossary", "חיפוש מונחים"], ["❓", "שאלות נפוצות", "faq", "תשובות למתחילים"]]],
-  ["👤 אישי", [["📊", "ההתקדמות שלי", "progress", "ציונים, גיבוי ושחזור"], ["🛡️", "אמינות ותיקונים", "about", "איך נבדק התוכן ויומן תיקונים"], ["♿", "הצהרת נגישות", "accessibility", "מה נעשה ומה המגבלות"]]]
+  ["💰 ניהול כסף", [["🏠", "סקירת ניהול כסף", "moneyhub", "כל הכלים והקורס במקום אחד"], ["🩺", "בדיקת בריאות פיננסית", "health", "ציון ושלושה צעדים"], ["🪜", "סולם הכסף", "ladder", "שבעה שלבים והצעד הבא"], ["🏁", "אתגר 30 יום", "challenge", "משימה קטנה ביום"], ["🗓️", "בדיקת רבעון", "quarter", "טקס כספי של 20 דקות"], ["💸", "התנהלות כספית", "finance", "תמונת מצב ותוכנית"], ["💰", "תקציב, חובות, כמה לחסוך ועוד", "money", "כלי ניהול כסף"], ["🎓", "מסלול 12 חודשים לצעירים", "youth", "צעד אחר צעד"], ["🎲", "תרחישי חיים", "lifegame", "מה הייתם עושים?"], ["🗺️", "שיעורי ניהול כסף", "path/money", "הקורס בניהול כסף"]]],
+  ["📈 השקעות ומניות", [["🏠", "סקירת השקעות ומניות", "investhub", "הקורס, הכלים והשוק במקום אחד"], ["🗺️", "מסלול השקעות", "path", "כל שיעורי ההשקעות"], ["🎬", "קורס מוקרן", "watch", "כל השיעורים כמצגת מוקרנת"], ["🧮", "מחשבונים", "tools", "DCF, פוזיציה, יחסים, ריבית דריבית"], ["📜", "החוקה האישית שלי", "charter", "כללי השקעה כתובים מראש"], ["🧪", "סבלנות לסיכון", "risk", "יכולת מול נכונות"], ["🧱", "בניית תיק", "assets", "במה להתמקד"], ["⚖️", "השוואת עלויות", "compare", "קרנות וברוקרים"], ["💼", "מבחן קיצון לתיק", "portfolio", "תרחיש ירידה"], ["🧠", "אימון יומי", "practice", "חזרה מרווחת"], ["🧬", "איזה סגנון משקיע אתה?", "style", "שאלון קצר"], ["🕰️", "מכונת הזמן", "timemachine", "האם היית שורד משבר?"]]],
+  ["📰 מהשוק", [["🏠", "סקירת השבוע", "weekly/" + ((window.WEEKLY_MANIFEST || [])[0] || "") + "/overview", "מצב השוק ועשר המניות במבט אחד"], ["🏢", "ניתוח פונדמנטלי", "weekly/" + ((window.WEEKLY_MANIFEST || [])[0] || "") + "/fundamental", "שווי, חפיר ומחיר"], ["📉", "ניתוח טכני", "weekly/" + ((window.WEEKLY_MANIFEST || [])[0] || "") + "/technical", "מגמה וסיכון"], ["🗞️", "מהדורה יומית", "news", "חדשות ומניות עם מקורות"]]],
+  ["📖 ידע", [["📚", "ספריית המשקיע", "library", "ספרים קלאסיים"], ["📜", "ציר הזמן של השווקים", "timeline", "400 שנה של בועות וקריסות"], ["📐", "דף נוסחאות", "formulas", "כל הנוסחאות"], ["📖", "מילון מונחים", "glossary", "חיפוש מונחים"], ["❓", "שאלות נפוצות", "faq", "תשובות למתחילים"]]],
+  ["👤 אישי", [["📊", "ההתקדמות שלי", "progress", "ציונים, גיבוי ושחזור"], ["🛡️", "אמינות ותיקונים", "about", "איך נבדק התוכן"], ["♿", "הצהרת נגישות", "accessibility", "מה נעשה ומה המגבלות"]]]
 ];
 
 Routes.sitemap = function () {
@@ -206,7 +207,7 @@ Routes.sitemap = function () {
         <ul class="sitemap-list">${items.map(i => `<li><a href="#${i[2]}"><span aria-hidden="true">${i[0]}</span> <b>${i[1]}</b></a><span class="small muted">${i[3]}</span></li>`).join("")}</ul></section>`).join("")}
     </div>
     <section class="card mt"><h2 style="font-size:1.15rem">🗺️ חלקי הקורס</h2>
-      <ol class="sitemap-list">${PARTS.map(p => `<li><a href="#path"><span aria-hidden="true">${p.icon}</span> <b>${esc(p.title)}</b></a><span class="small muted">${esc(p.desc)}</span></li>`).join("")}</ol></section>`;
+      <ol class="sitemap-list">${PARTS.map(p => `<li><a href="${p.section === "money" ? "#path/money" : "#path"}"><span aria-hidden="true">${p.icon}</span> <b>${esc(p.title)}</b></a><span class="small muted">${esc(p.desc)}</span></li>`).join("")}</ol></section>`;
 };
 
 // ===================== ניווט תחתון בטלפון =====================

@@ -187,3 +187,19 @@ html.a11y-still .avatar.talk { animation: none; }
 .rung.now { border-color: var(--gold-bg); border-inline-start-color: var(--gold-bg); box-shadow: 0 0 0 2px color-mix(in srgb, var(--gold-bg) 30%, transparent); }
 .rung.done { opacity: .85; border-inline-start-color: #2e9e6b; }
 .rung-h { display: flex; gap: 8px; align-items: center; margin-bottom: 6px; font-size: 1.05rem; }
+
+/* ---- שני עולמות: ניהול כסף והשקעות ---- */
+.worlds { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 18px; }
+@media (min-width: 700px) { .worlds { grid-template-columns: 1fr 1fr; } }
+.world { position: relative; border-top: 6px solid var(--w, var(--gold-bg)); display: flex; flex-direction: column; gap: 6px; }
+.world-money { --w: #0f9d8a; }
+.world-invest { --w: #3b6bd6; }
+.world-ic { width: 52px; height: 52px; display: grid; place-items: center; font-size: 1.9rem; border-radius: 14px; background: color-mix(in srgb, var(--w) 16%, var(--card)); }
+.world h2 { margin: 4px 0 0; }
+.world .btn { background: var(--w); color: #fff; }
+.world .progress > div { background: var(--w); }
+.section-chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 14px; }
+.section-chip { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 999px; border: 2px solid var(--line); background: var(--card); color: var(--text); text-decoration: none; font-weight: 700; }
+.section-chip.sc-money[aria-current] { background: #0f9d8a; border-color: #0f9d8a; color: #fff; }
+.section-chip.sc-invest[aria-current] { background: #3b6bd6; border-color: #3b6bd6; color: #fff; }
+.section-chip:hover { border-color: var(--gold-bg); }
