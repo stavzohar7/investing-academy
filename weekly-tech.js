@@ -112,7 +112,7 @@ function techTab(rep, id) {
 
     <section class="card mb" aria-labelledby="tst">
       <h2 id="tst">📊 מי בכל שלב</h2>
-      <p class="muted small"><b>${below50} מתוך ${rows.length}</b> המניות מתחת לממוצע 50, ורק <b>${above200}</b> מעל ה-200. הגדרות השלבים — בשיעור <a href="#lesson/l4-7">כרטיס טכני בשבע בדיקות</a>.</p>
+      <p class="muted small"><b>${below50} מתוך ${rows.length}</b> המניות מתחת לממוצע 50, ורק <b>${above200}</b> מעל ה-200.</p>
       <div style="overflow-x:auto"><table class="data">
         <caption class="sr-only">שלב טכני לכל מניה</caption>
         <tr><th scope="col">מניה</th><th scope="col">שלב</th><th scope="col">מול 50</th><th scope="col">מול 200</th><th scope="col">חודש</th><th scope="col">ATR</th></tr>

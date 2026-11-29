@@ -23,10 +23,10 @@ const Prefs = {
 // ---------- learning tracks ----------
 const TRACKS = {
   all: { name: "המסלול המלא", icon: "🎓", desc: "כל השלבים — מומלץ להבנה מלאה", skip: [] },
-  young: { name: "צעיר/ה ורווק/ה: יסודות והשקעה לטווח ארוך", icon: "🌱", desc: "כסף בסיסי, ריבית דריבית, קרנות מדד ותיק פשוט — בלי ניתוח טכני וסווינג", skip: ["l4", "la", "ls", "l7"] },
-  long: { name: "משקיע לטווח ארוך", icon: "🏛️", desc: "דוחות, ערך, סקטורים, מאקרו — בלי ניתוח טכני", skip: ["l4", "la"] },
-  swing: { name: "סוחר סווינג", icon: "⚡", desc: "טכני, סווינג מתקדם וניהול סיכונים — עם יסודות פונדמנטליים", skip: ["l3", "ls"] }
+  young: { name: "צעיר/ה ורווק/ה: יסודות והשקעה לטווח ארוך", icon: "🌱", desc: "כסף בסיסי, ריבית דריבית, קרנות מדד ותיק פשוט — בלי ניתוח חברות מעמיק", skip: ["l7"] },
+  long: { name: "משקיע לטווח ארוך", icon: "🏛️", desc: "דוחות, ערך, הערכת שווי ומאקרו — לבניית תיק לטווח ארוך", skip: [] },
 };
+if (!TRACKS[State.data.track]) State.data.track = "young";   // מסלולים ישנים שהוסרו (למשל סווינג)
 const inTrack = levelId => !(TRACKS[State.data.track] || TRACKS.all).skip.includes(levelId);
 
 const levelNum = id => window.CURRICULUM.findIndex(l => l.id === id) + 1;
@@ -143,11 +143,22 @@ const Routes = {};
 // קבוצות עמודים: כל קבוצה מופיעה כפריט אחד בתפריט הראשי, עם תפריט משנה
 const PAGE_GROUPS = [
   { nav: "practice", label: "תרגול", pages: [["practice", "🧠 אימון יומי"], ["scenarios", "🤔 מה באפט היה עושה?"], ["detective", "🕵️ בלש הדוחות"], ["style", "🧬 איזה סגנון אתה?"], ["lab", "🧪 מעבדת תרגול"], ["timemachine", "🕰️ מכונת הזמן"], ["glossary/cards", "🃏 כרטיסיות"]] },
-  { nav: "tools", label: "כלים", pages: [["health", "🩺 בדיקת בריאות פיננסית"], ["challenge", "🏁 אתגר 30 יום"], ["money", "💰 ניהול כסף"], ["charter", "📜 החוקה האישית שלי"], ["lifegame", "🎲 תרחישי חיים"], ["portfolio", "💼 מבחן קיצון לתיק"], ["tools", "🧮 מחשבונים"], ["watchlist", "👁️ רשימת מעקב"], ["checklist", "✅ צ'קליסט באפט"], ["simulator", "🎯 סימולטור סווינג"], ["journal", "📓 יומן מסחר"]] },
+  { nav: "tools", label: "כלים", pages: [["health", "🩺 בדיקת בריאות פיננסית"], ["challenge", "🏁 אתגר 30 יום"], ["money", "💰 ניהול כסף"], ["charter", "📜 החוקה האישית שלי"], ["lifegame", "🎲 תרחישי חיים"], ["portfolio", "💼 מבחן קיצון לתיק"], ["tools", "🧮 מחשבונים"], ["watchlist", "👁️ רשימת מעקב"], ["checklist", "✅ צ'קליסט באפט"], ["journal", "📓 יומן מסחר"]] },
   { nav: "library", label: "ידע", pages: [["library", "📚 ספרייה"], ["timeline", "📜 ציר הזמן"], ["formulas", "📐 דף נוסחאות"], ["glossary", "📖 מילון"], ["faq", "❓ שאלות נפוצות"], ["sitemap", "🧭 מפת האתר"]] }
 ];
 const groupOf = (page, h) => PAGE_GROUPS.find(g => g.pages.some(p => p[0] === h || p[0] === page));
 const TITLES = { home: "בית", path: "מסלול לימוד", tools: "כלים", simulator: "סימולטור סווינג", checklist: "צ'קליסט באפט", journal: "יומן מסחר", glossary: "מילון" };
+// קישורים לשיעורים שהוסרו (למשל מניתוחים שבועיים שנוצרו קודם) נעלמים במקום להוביל לשום מקום
+function pruneDeadLessonLinks(root) {
+  if (!root || !window.CURRICULUM) return;
+  const ids = new Set(ALL_LESSONS().map(l => l.id));
+  root.querySelectorAll('a[href^="#lesson/"], a[href^="#present/"]').forEach(a => {
+    const id = a.getAttribute("href").split("/")[1];
+    if (ids.has(window.resolveLessonId ? resolveLessonId(id) : id)) return;
+    const li = a.closest("li");
+    if (li && li.children.length === 1) li.remove(); else a.remove();
+  });
+}
 function go(hash) { location.hash = hash; }
 let firstRoute = true;
 function router() {
@@ -163,6 +174,7 @@ function router() {
   const fn = Routes[page] || Routes.home;
   document.title = `${TITLES[page] || "בית"} — אקדמיית המשקיע`; // עמוד יכול לדרוס כותרת ספציפית
   fn(...rest);
+  pruneDeadLessonLinks(app());
   // תפריט משנה לקבוצת העמודים
   const cur = grp && (grp.pages.find(p => p[0] === h) || grp.pages.find(p => p[0] === page));
   $("#subnav").innerHTML = grp

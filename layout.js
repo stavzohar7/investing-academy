@@ -77,7 +77,7 @@ Routes.home = function () {
   <div class="tile-grid"><a class="tile" href="#charter"><span class="tile-ic" aria-hidden="true">📜</span><b>החוקה שלי</b><span class="small muted">כללי השקעה מראש</span></a><a class="tile" href="#risk"><span class="tile-ic" aria-hidden="true">🧪</span><b>סבלנות לסיכון</b><span class="small muted">יכולת מול נכונות</span></a><a class="tile" href="#assets"><span class="tile-ic" aria-hidden="true">🧱</span><b>בניית תיק</b><span class="small muted">במה להתמקד</span></a><a class="tile" href="#compare"><span class="tile-ic" aria-hidden="true">⚖️</span><b>השוואת עלויות</b><span class="small muted">קרנות וברוקרים</span></a><a class="tile" href="#portfolio"><span class="tile-ic" aria-hidden="true">💼</span><b>מבחן קיצון</b><span class="small muted">תרחיש ירידה לתיק</span></a><a class="tile" href="#tools"><span class="tile-ic" aria-hidden="true">🧮</span><b>מחשבוני השקעה</b><span class="small muted">ריבית דריבית ועוד</span></a><a class="tile" href="#timemachine"><span class="tile-ic" aria-hidden="true">🕰️</span><b>מכונת הזמן</b><span class="small muted">האם הייתם שורדים משבר?</span></a><a class="tile tile-more" href="#sitemap"><span class="tile-ic" aria-hidden="true">🧭</span><b>כל האתר</b><span class="small muted">מפת האתר המלאה</span></a></div>
 
   <h2>🗺️ הדרך שלך — ${PARTS.length} חלקים</h2>
-  <p class="small muted">הניתוח הפונדמנטלי והניתוח הטכני לומדים בנפרד, ומשלבים ביניהם בחלק האחרון. לחץ על חלק כדי להמשיך מהשיעור הבא בו.</p>
+  <p class="small muted">מהיסודות והתקציב, דרך השקעה לטווח ארוך, ועד הערכת עסקים. לחץ על חלק כדי להמשיך מהשיעור הבא בו.</p>
   <div class="parts-grid">${PARTS.map(partCard).join("")}</div>
 
   <h2 class="mt">📡 מהשוק</h2>
@@ -191,8 +191,8 @@ const SITEMAP = [
   ["🎬 קורס מוקרן", [["🎬", "כל השיעורים כמצגת מוקרנת", "watch", "קריינות קולית וכתוביות — ללמוד בלי לקרוא"]]],
   ["🗞️ חדשות", [["🗞️", "מהדורה יומית — חדשות ומניות", "news", "מה הזיז את וול סטריט, עם מקורות וסימון למה שלא אומת"]]],
   ["🧠 לתרגל", [["🧠", "אימון יומי", "practice", "חזרה מרווחת"], ["🤔", "מה באפט היה עושה?", "scenarios", "תרחישי החלטה"], ["🕵️", "בלש הדוחות", "detective", "תיקי חקירה על חברות בדיוניות"], ["🧬", "איזה סגנון משקיע אתה?", "style", "שאלון קצר להיכרות עם עצמך"], ["🧪", "מעבדת תרגול", "lab", "חישובים על דוחות"], ["🕰️", "מכונת הזמן", "timemachine", "האם היית שורד משבר?"], ["🃏", "כרטיסיות מונחים", "glossary/cards", "משחק זיכרון"]]],
-  ["🧰 כלים", [["🧮", "מחשבונים", "tools", "DCF, פוזיציה, יחסים, ריבית דריבית, עצמאות כלכלית"], ["👁️", "רשימת מעקב ותזות", "watchlist", "כתוב תזה לפני הקנייה"], ["✅", "צ'קליסט באפט", "checklist", "ניתוח חברה צעד אחר צעד"], ["🎯", "סימולטור סווינג", "simulator", "גרפים לתרגול"], ["📓", "יומן מסחר", "journal", "תיעוד ותוחלת"]]],
-  ["📖 ידע", [["📚", "ספריית המשקיע", "library", "19 ספרים"], ["📜", "ציר הזמן של השווקים", "timeline", "400 שנה של בועות וקריסות"], ["📐", "דף נוסחאות", "formulas", "כל הנוסחאות במקום אחד"], ["📖", "מילון מונחים", "glossary", "חיפוש מונחים"], ["❓", "שאלות נפוצות", "faq", "תשובות למתחילים"]]],
+  ["🧰 כלים", [["🧮", "מחשבונים", "tools", "DCF, פוזיציה, יחסים, ריבית דריבית, עצמאות כלכלית"], ["👁️", "רשימת מעקב ותזות", "watchlist", "כתוב תזה לפני הקנייה"], ["✅", "צ'קליסט באפט", "checklist", "ניתוח חברה צעד אחר צעד"], ["📓", "יומן מסחר", "journal", "תיעוד ותוחלת"]]],
+  ["📖 ידע", [["📚", "ספריית המשקיע", "library", "15 ספרים"], ["📜", "ציר הזמן של השווקים", "timeline", "400 שנה של בועות וקריסות"], ["📐", "דף נוסחאות", "formulas", "כל הנוסחאות במקום אחד"], ["📖", "מילון מונחים", "glossary", "חיפוש מונחים"], ["❓", "שאלות נפוצות", "faq", "תשובות למתחילים"]]],
   ["👤 אישי", [["📊", "ההתקדמות שלי", "progress", "ציונים, גיבוי ושחזור"], ["🛡️", "אמינות ותיקונים", "about", "איך נבדק התוכן ויומן תיקונים"], ["♿", "הצהרת נגישות", "accessibility", "מה נעשה ומה המגבלות"]]]
 ];
 
