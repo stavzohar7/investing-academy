@@ -348,7 +348,7 @@ function finishQuiz(L, answers, next) {
   const wasDone = L.id in State.data.done;
   const before = currentRank().name;
   if (passed) {
-    if (!wasDone) { State.data.xp += 20; if (window.confetti) confetti(80); }
+    if (!wasDone) State.data.xp += 20;
     State.data.done[L.id] = Math.max(score, State.data.done[L.id] || 0);
     markStudyDay();
   }

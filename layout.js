@@ -56,14 +56,17 @@ Routes.home = function () {
   <a class="card health-banner" href="#health"><span aria-hidden="true" style="font-size:1.8rem">🩺</span><span><b>בדיקת בריאות פיננסית: 3 דקות, ציון ושלושה צעדים להתחלה</b><br><span class="small muted">10 שאלות על כרית ביטחון, חובות, תקציב, פנסיה ותכנון. נשמר בדפדפן שלכם בלבד.</span></span><span class="btn small">לבדיקה ←</span></a>
 
   <section class="card hero" aria-labelledby="heroTitle">
+    <div class="hero-grid" aria-hidden="true"></div>
     <div>
-      <h1 id="heroTitle">לנהל כסף נכון ולהתחיל <span>להשקיע, צעד אחר צעד</span></h1>
+      <span class="eyebrow">חינם · בעברית · בלי הרשמה</span>
+      <h1 id="heroTitle">לנהל כסף נכון, <span>ולהתחיל להשקיע</span></h1>
       <p class="muted">קורס חינמי בעברית, מאפס, במיוחד לצעירים ולרווקים. באתר שני עולמות נפרדים: <b>ניהול כסף אישי</b> (הבסיס) ו<b>השקעות ומניות</b> (אחרי שהבסיס מסודר). בוחרים איפה להתחיל.</p>
       <div class="row mt">
         <a class="btn" href="#moneyhub">💰 לסדר את הכסף</a>
-        <a class="btn" href="#investhub">📈 ללמוד להשקיע</a>
+        <a class="btn ghost" href="#investhub">📈 ללמוד להשקיע</a>
       </div>
-      <p class="small mt"><a href="#start">🚀 לא בטוחים? תוכנית אישית</a></p>
+      <ul class="trust"><li><b>${lessons.length}</b>שיעורים</li><li><b>20+</b>כלים אינטראקטיביים</li><li><b>0</b>הרשמות, הכול נשמר אצלכם</li></ul>
+      <p class="small mt"><a href="#start">לא בטוחים איפה להתחיל? תוכנית אישית</a></p>
     </div>
     ${window.heroPlayHtml ? heroPlayHtml() : `<blockquote class="quote">"${q[0]}"<span class="who">— ${q[1]}</span></blockquote>`}
   </section>
