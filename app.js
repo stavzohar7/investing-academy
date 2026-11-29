@@ -143,7 +143,7 @@ const Routes = {};
 // קבוצות עמודים: כל קבוצה מופיעה כפריט אחד בתפריט הראשי, עם תפריט משנה
 const PAGE_GROUPS = [
   { nav: "practice", label: "תרגול", pages: [["practice", "🧠 אימון יומי"], ["style", "🧬 איזה סגנון אתה?"], ["lab", "🧪 מעבדת תרגול"], ["timemachine", "🕰️ מכונת הזמן"], ["glossary/cards", "🃏 כרטיסיות"]] },
-  { nav: "tools", label: "כלים", pages: [["health", "🩺 בדיקת בריאות פיננסית"], ["ladder", "🪜 סולם הכסף"], ["challenge", "🏁 אתגר 30 יום"], ["money", "💰 ניהול כסף"], ["charter", "📜 החוקה האישית שלי"], ["lifegame", "🎲 תרחישי חיים"], ["portfolio", "💼 מבחן קיצון לתיק"], ["tools", "🧮 מחשבונים"], ["journal", "📓 יומן מסחר"]] },
+  { nav: "tools", label: "כלים", pages: [["health", "🩺 בדיקת בריאות פיננסית"], ["ladder", "🪜 סולם הכסף"], ["quarter", "🗓️ בדיקת רבעון"], ["challenge", "🏁 אתגר 30 יום"], ["money", "💰 ניהול כסף"], ["charter", "📜 החוקה האישית שלי"], ["lifegame", "🎲 תרחישי חיים"], ["portfolio", "💼 מבחן קיצון לתיק"], ["tools", "🧮 מחשבונים"], ["journal", "📓 יומן מסחר"]] },
   { nav: "library", label: "ידע", pages: [["library", "📚 ספרייה"], ["timeline", "📜 ציר הזמן"], ["formulas", "📐 דף נוסחאות"], ["glossary", "📖 מילון"], ["faq", "❓ שאלות נפוצות"], ["sitemap", "🧭 מפת האתר"]] }
 ];
 const groupOf = (page, h) => PAGE_GROUPS.find(g => g.pages.some(p => p[0] === h || p[0] === page));

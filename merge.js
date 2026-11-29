@@ -178,6 +178,9 @@ window.resolveLessonId = id => window.LESSON_ALIAS[id] || id;
     });
   });
 
+  // רמת המאסטר מקוצרת: שיעורי לינץ' ושל ניתוח שבועי עצמאי הוסרו (מזהים ישנים מופנים לתהליך הניתוח המלא)
+  ["l7-1", "l7-2", "l7-7", "l7-8"].forEach(id => { const t = locate(id); if (t) t.lv.lessons.splice(t.i, 1); window.LESSON_ALIAS[id] = "l7-3"; });
+
   window.migrateMerged = function () {
     const d = window.State && State.data; if (!d) return;
     let ch = false;

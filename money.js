@@ -4,7 +4,7 @@
 // ===================================================================
 TITLES.money = "ניהול כסף";
 
-const MONEY_TABS = [["budget", "🧾 תקציב"], ["debt", "💳 חובות"], ["goal", "🎯 מטרות וכרית"], ["inflation", "📉 אינפלציה"], ["moveout", "🏡 יציאה מהבית"], ["delay", "⏳ עלות ההמתנה"], ["credit", "💳 עלות אשראי"], ["annual", "📅 הוצאות שנתיות"], ["fees", "💸 דמי ניהול"], ["horizon", "🧭 אופק וכלי"], ["hours", "⏱️ מחיר בשעות"]];
+const MONEY_TABS = [["budget", "🧾 תקציב"], ["debt", "💳 חובות"], ["goal", "🎯 מטרות וכרית"], ["inflation", "📉 אינפלציה"], ["moveout", "🏡 יציאה מהבית"], ["delay", "⏳ עלות ההמתנה"], ["credit", "💳 עלות אשראי"], ["annual", "📅 הוצאות שנתיות"], ["fees", "💸 דמי ניהול"], ["horizon", "🧭 אופק וכלי"], ["hours", "⏱️ מחיר בשעות"], ["capacity", "💪 כמה לחסוך"]];
 const MV = {};   // תצוגות הכלים
 
 Routes.money = function (tab) {
@@ -415,5 +415,39 @@ MV.hours = function (el) {
       <p class="small muted">זה כלי לחשיבה, לא איסור: אפשר לבחור לקנות גם דברים יקרים, אם הם שווים לכם את השעות. השאלה היא רק אם בחרתם בכך מראש. החישוב פשוט: בלי מס, בלי אינפלציה ובתשואה קבועה שאינה מובטחת.</p>`;
   };
   ["mhNet", "mhHrs", "mhCom", "mhWc", "mhPrice", "mhFreq", "mhRet", "mhYrs"].forEach(id => document.getElementById(id).addEventListener("input", calc));
+  calc();
+};
+
+// ---------- כמה אפשר לחסוך ----------
+MV.capacity = function (el) {
+  const s = mLoad("capacity", { net: 10000, fixed: 4800, ess: 1800, fun: 1500, trim: 10, grow: 5, ret: 5, years: 10 });
+  el.innerHTML = `<div class="grid grid-2">
+    <section class="card" aria-labelledby="mcT"><h2 id="mcT">💪 כמה באמת אפשר לחסוך?</h2>
+      <p class="muted">מזינים הכנסה והוצאות, ורואים שלושה כיוונים להגדלת החיסכון: צמצום קטן, תוספת הכנסה, או שניהם.</p>
+      ${mField("mcNet", "הכנסה נטו בחודש (₪)", s.net, 'min="0" step="500"')}
+      ${mField("mcFixed", "הוצאות קבועות: דיור, חשבונות, החזרי הלוואות (₪)", s.fixed, 'min="0" step="100"')}
+      ${mField("mcEss", "הוצאות בסיסיות משתנות: אוכל ותחבורה (₪)", s.ess, 'min="0" step="100"')}
+      ${mField("mcFun", "הנאות ורצוניות: בילויים, משלוחים, קניות (₪)", s.fun, 'min="0" step="100"')}
+      <h3>התרחישים</h3>
+      ${mField("mcTrim", "צמצום של ההוצאות המשתנות והרצוניות (%)", s.trim, 'min="0" max="50" step="1"')}
+      ${mField("mcGrow", "עלייה בהכנסה (%), וחצי ממנה נחסך", s.grow, 'min="0" max="50" step="1"')}
+      ${mField("mcRet", "תשואה שנתית משוערת (%)", s.ret, 'min="0" max="15" step="0.5"')}
+      ${mField("mcYrs", "לכמה שנים", s.years, 'min="1" max="40" step="1"')}</section>
+    <section class="card" aria-labelledby="mcO" aria-live="polite"><h2 id="mcO">התוצאה</h2><div id="mcRes"></div></section></div>`;
+  const calc = () => {
+    const v = { net: mNum("mcNet"), fixed: mNum("mcFixed"), ess: mNum("mcEss"), fun: mNum("mcFun"), trim: mNum("mcTrim"), grow: mNum("mcGrow"), ret: mNum("mcRet"), years: Math.min(40, Math.max(1, Math.round(mNum("mcYrs")))) };
+    mSave("capacity", v);
+    const r = v.ret / 100 / 12, n = v.years * 12;
+    const now = v.net - v.fixed - v.ess - v.fun;
+    const dTrim = (v.ess + v.fun) * v.trim / 100, dGrow = v.net * v.grow / 100 * 0.5;
+    const rows = [["היום", now], ["מצמצמים " + fmt(v.trim) + "%", now + dTrim], ["הכנסה גבוהה ב-" + fmt(v.grow) + "% (חצי נחסך)", now + dGrow], ["שניהם יחד", now + dTrim + dGrow]];
+    document.getElementById("mcRes").innerHTML = rows.map(([label, sv], i) => {
+      const fv = sv > 0 ? mFV(sv, r, n) : 0, rate = v.net ? sv / v.net * 100 : 0;
+      return `<div class="goal-res"><div class="goal-res-h"><b>${label}</b><span class="small muted">שיעור חיסכון ${fmt(rate, 1)}% מההכנסה</span></div>
+        <div class="goal-res-n ${sv < 0 ? "bad" : ""}">${fmt(sv)} <span class="small">₪ בחודש</span></div>
+        <div class="small muted">${sv > 0 ? `אחרי ${v.years} שנים בתשואה של ${fmt(v.ret, 1)}%: כ-${fmt(fv)} ₪` : "אין עודף: קודם צריך לאזן בין ההוצאות להכנסה"}</div></div>`;
+    }).join("") + `<p class="small muted">חישוב פשוט: תשואה קבועה, בלי מס ואינפלציה. התוצאה אינה תחזית. כרית ביטחון וסגירת חוב יקר קודמים לכל השקעה (ראו את "סולם הכסף"). התוכן לימודי ואינו ייעוץ.</p>`;
+  };
+  ["mcNet", "mcFixed", "mcEss", "mcFun", "mcTrim", "mcGrow", "mcRet", "mcYrs"].forEach(id => document.getElementById(id).addEventListener("input", calc));
   calc();
 };
