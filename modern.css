@@ -220,3 +220,9 @@ th { background: color-mix(in srgb, var(--strong) 6%, transparent); }
 .ms-group a:hover, .ms-group a:focus-visible { border-color: var(--accent-money, #1b7f5c); background: color-mix(in srgb, var(--accent-money, #1b7f5c) 8%, transparent); }
 .ms-group a > span:first-child { font-size: 1.4rem; }
 .ms-group a small { display: block; color: var(--muted); font-size: .78rem; }
+
+/* ===== רכיבי קריאה בשיעורים: משפט מפתח ושאלת "עצרו וחשבו" ===== */
+.lesson-body .keyline { font-size: 1.3rem; font-weight: 800; line-height: 1.45; margin: 4px 0 14px; padding: 10px 14px; border-inline-start: 4px solid var(--accent-money, #1b7f5c); background: color-mix(in srgb, var(--accent-money, #1b7f5c) 8%, transparent); border-radius: 0 10px 10px 0; }
+.lesson-body .pause { margin: 16px 0; border: 1px dashed color-mix(in srgb, var(--accent-invest, #5aa9ff) 60%, var(--line)); border-radius: 14px; padding: 4px 14px; background: color-mix(in srgb, var(--accent-invest, #5aa9ff) 6%, transparent); }
+.lesson-body .pause summary { cursor: pointer; font-weight: 700; padding: 10px 0; }
+.lesson-body .pause[open] summary { border-bottom: 1px solid var(--line); margin-bottom: 8px; }

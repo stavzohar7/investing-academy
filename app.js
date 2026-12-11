@@ -286,7 +286,8 @@ Routes.lesson = function (id) {
     const body = $("#lessonBody"), art = $(".lesson-wrap article"), modeBtn = $("#modeBtn");
     const secs = []; let cur = null;
     [...body.childNodes].forEach(n => {
-      if (n.nodeType === 1 && n.tagName === "H3") { cur = null; }
+      // כותרת חלק שאחריה מיד כותרת נוספת נשארת באותו מקטע (לא יוצרים מקטע ריק)
+      if (n.nodeType === 1 && n.tagName === "H3" && !(cur && cur.children.length === 1 && cur.firstElementChild.tagName === "H3")) { cur = null; }
       if (!cur) {
         if (n.nodeType !== 1 && !n.textContent.trim()) return;
         cur = document.createElement("section"); cur.className = "lsec"; secs.push(cur);
