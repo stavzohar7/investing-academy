@@ -39,7 +39,7 @@ The app (`weekly.js`) renders it at `#weekly`. All text shown to the user is in 
    - **Framing rules (mandatory):** describe price *relative to our estimated value range* and the conditions
      ("looks cheap relative to our assumptions — *if* the brand is durable"). Never write buy / sell / hold
      instructions, price targets presented as predictions, or advice tailored to a person. Scenarios are not forecasts.
-   - `learn` must contain lesson ids that exist in the curriculum (`content*.js`), e.g. `l3-3`, `ls-4`, `la-4`.
+   - `learn` must contain lesson ids that exist in the curriculum (`content*.js`), e.g. `l3-3`, `ls-4`, `l5-1`.
    - **Fundamental and technical are separate.** The fundamental fields stay as above. Do NOT mix chart talk into
      `verdict.text`, `business`, `future`; the old `swing` field is no longer shown (omit it in new reports).
    - **Technical block:** at the end of the report file append
@@ -51,7 +51,7 @@ The app (`weekly.js`) renders it at `#weekly`. All text shown to the user is in 
      `watch` = 2-3 levels/conditions to observe; `combined` = one paragraph on how the technical picture relates to the
      fundamental verdict (agree / conflict) — educational, never a buy/sell instruction.
      `market.summary` must describe the index technical context honestly and state what you could not verify.
-     `learn` ids must exist (use technical lessons `l4-*`, `la-*` and the bridge lesson `l7-9`).
+     `learn` ids must exist (the technical-analysis lessons were removed: use `l1-4`, `l5-1`, `l5-3` and `l7-3`; never `l4-*` or `la-*`).
    - Write `method` strings starting with Hebrew (e.g. `מודל DCF — ...`) so right-to-left text renders correctly.
    - Use template literals for text; avoid backticks inside the text; write ארה״ב with the ״ character.
 4b. **Outlook block (tab "תחזית ומחיר").** Also append

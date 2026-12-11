@@ -17,6 +17,8 @@ function loadWeekly(id, cb) {
   document.body.appendChild(s);
 }
 
+// היום והחודש מתוך שדה asOf של הדוח, למשל "4.12"
+const asOfDay = txt => ((txt || "").match(/(\d{1,2}\.\d{1,2})\.\d{4}/) || [])[1] || "";
 const lessonTitle = id => { const l = ALL_LESSONS().find(x => x.id === resolveLessonId(id)); return l ? `${l.levelIcon} ${l.title}` : id; };
 
 // פס טווח השווי: פסימי / בסיס / אופטימי מול המחיר הנוכחי
@@ -151,7 +153,7 @@ function fundamentalTab(rep, id, ticker) {
         <div class="card mb" style="overflow-x:auto">
           <table class="data">
             <caption class="sr-only">סיכום ${sec.title}</caption>
-            <tr><th scope="col">מניה</th><th scope="col">מחיר (12.11)</th><th scope="col">שווי בסיס (שלנו)</th><th scope="col">הערכה</th></tr>
+            <tr><th scope="col">מניה</th><th scope="col">מחיר (${asOfDay(rep.asOf)})</th><th scope="col">שווי בסיס (שלנו)</th><th scope="col">הערכה</th></tr>
             ${sec.stocks.map(s => `<tr>
               <td><a href="#weekly/${id}/fundamental/${s.ticker}"><b lang="en">${s.ticker}</b> ${esc(s.he)}</a></td>
               <td dir="ltr" style="text-align:right">$${s.price.toFixed(2)}</td>

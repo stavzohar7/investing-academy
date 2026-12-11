@@ -74,7 +74,7 @@ function techCard(f, t, repId) {
       <div class="ticker" lang="en">${f.ticker}</div>
       <div class="stock-title"><h3 id="th-${f.ticker}">${esc(f.he)} <span class="muted small" lang="en">${esc(f.name)}</span></h3>
         <div class="small muted">${esc(f.sector)}</div></div>
-      <div class="stock-price"><div class="big" dir="ltr">$${t.price.toFixed(2)}</div><div class="small muted">סגירה 13.11</div></div>
+      <div class="stock-price"><div class="big" dir="ltr">$${t.price.toFixed(2)}</div><div class="small muted">סגירה ${asOfDay(window.WEEKLY_REPORTS[repId].technical.asOf)}</div></div>
     </header>
     <div class="row mt"><span class="stage st-${st.key}" title="${st.hint}">${st.label}</span><span class="small muted">${st.hint}</span></div>
     <div class="kv">
@@ -160,7 +160,9 @@ function combinedTab(rep, id) {
         <p class="mt">${r.t.combined}</p>
         <p class="small"><a href="#weekly/${id}/fundamental/${r.f.ticker}">פונדמנטלי ←</a> · <a href="#weekly/${id}/technical/${r.f.ticker}">טכני ←</a></p>
       </article>`).join("")}
-    <p class="small muted">הערה: הערכת השווי מבוססת על מחירי 12.11, והנתונים הטכניים על סגירת 13.11 — שני תאריכים סמוכים אך לא זהים.</p>`;
+    <p class="small muted">${asOfDay(rep.asOf) === asOfDay(T.asOf)
+      ? `הערה: הערכת השווי והנתונים הטכניים מבוססים על מחירי ${asOfDay(T.asOf)}.`
+      : `הערה: הערכת השווי מבוססת על מחירי ${asOfDay(rep.asOf)}, והנתונים הטכניים על סגירת ${asOfDay(T.asOf)} — שני תאריכים סמוכים אך לא זהים.`}</p>`;
 }
 
 // ---------- לשונית: סקירה ----------
