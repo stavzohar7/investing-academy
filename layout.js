@@ -52,9 +52,19 @@ Routes.home = function () {
       <div class="row"><a class="btn" href="${SEC.hub}">${k === "money" ? "לניהול כסף ←" : "להשקעות ←"}</a></div></section>`;
   };
 
-  app().innerHTML = `
-  <a class="card health-banner" href="#health"><span aria-hidden="true" style="font-size:1.8rem">🩺</span><span><b>בדיקת בריאות פיננסית: 3 דקות, ציון ושלושה צעדים להתחלה</b><br><span class="small muted">10 שאלות על כרית ביטחון, חובות, תקציב, פנסיה ותכנון. נשמר בדפדפן שלכם בלבד.</span></span><span class="btn small">לבדיקה ←</span></a>
+  // כרטיס "המשך מאיפה שעצרת": העולם שבו יש יותר התקדמות (או כסף, למשתמש חדש)
+  const pm = sectionProgress("money"), pi = sectionProgress("invest");
+  const cs = (doneN && pi.done > pm.done) ? "invest" : "money", cn = sectionNext(cs);
+  const contHtml = cn ? `<a class="card continue-card" href="#lesson/${cn.id}">
+    <span class="cc-ic" aria-hidden="true">${doneN ? "▶️" : "🚀"}</span>
+    <span class="cc-txt"><span class="small muted">${doneN ? "המשך מאיפה שעצרת" : "מתחילים כאן"} · ${SECTIONS[cs].name}</span><b>${esc(cn.title)}</b></span>
+    <span class="btn small">${doneN ? "המשך ←" : "להתחלה ←"}</span></a>` : "";
+  const healthHtml = (window.healthLast && healthLast()) ? "" :
+    `<a class="card health-banner slim" href="#health"><span aria-hidden="true">🩺</span><span><b>בדיקת בריאות פיננסית · 3 דקות</b><br><span class="small muted">10 שאלות, ציון ושלושה צעדים. נשמר רק בדפדפן שלכם.</span></span><span class="btn small ghost">לבדיקה ←</span></a>`;
+  const quick = [["🛠️", "כלים ומחשבונים", "#tools"], ["📰", "סקירת השבוע", "#weekly"], ["📖", "מילון מונחים", "#glossary"], ["🧭", "מפת האתר", "#sitemap"]];
 
+  app().innerHTML = `
+  ${contHtml}
   <section class="card hero" aria-labelledby="heroTitle">
     <div class="hero-grid" aria-hidden="true"></div>
     <div>
@@ -65,11 +75,14 @@ Routes.home = function () {
         <a class="btn" href="#moneyhub">💰 לסדר את הכסף</a>
         <a class="btn ghost" href="#investhub">📈 ללמוד להשקיע</a>
       </div>
-      <ul class="trust"><li><b>${lessons.length}</b>שיעורים</li><li><b>20+</b>כלים אינטראקטיביים</li><li><b>0</b>הרשמות, הכול נשמר אצלכם</li></ul>
+      <ul class="trust"><li><b>${lessons.length}</b>שיעורים</li><li><b>20+</b>כלים אינטראקטיביים</li><li><b>✓</b>בלי הרשמה, הכול נשמר אצלכם</li></ul>
       <p class="small mt"><a href="#start">לא בטוחים איפה להתחיל? תוכנית אישית</a></p>
     </div>
     ${window.heroPlayHtml ? heroPlayHtml() : `<blockquote class="quote">"${q[0]}"<span class="who">— ${q[1]}</span></blockquote>`}
   </section>
+
+  ${healthHtml}
+  <nav class="quick-links" aria-label="קיצורי דרך">${quick.map(q => `<a href="${q[2]}"><span aria-hidden="true">${q[0]}</span>${q[1]}</a>`).join("")}</nav>
 
   <h2>שני עולמות, כל אחד לעצמו</h2>
   <div class="worlds">${world("money")}${world("invest")}</div>

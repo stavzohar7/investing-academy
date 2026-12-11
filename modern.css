@@ -170,3 +170,13 @@ th { background: color-mix(in srgb, var(--strong) 6%, transparent); }
 .hero .btn:not(.ghost) { background: linear-gradient(135deg, #62efce, #34d9ae); color: #03211a; }
 .hero .btn.ghost { background: rgba(255, 255, 255, .06); color: #eef3fb; border: 1px solid rgba(255, 255, 255, .24); }
 .stats-strip b, .rank-chip b, .part-card b { font-family: inherit; }
+
+/* ===== שיפורי דף הבית: כרטיס המשך, קיצורי דרך ===== */
+.continue-card { display: flex; align-items: center; gap: 14px; text-decoration: none; color: inherit; margin-bottom: 14px; border: 2px solid var(--accent-money, #1b7f5c); }
+.continue-card .cc-ic { font-size: 1.8rem; }
+.continue-card .cc-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.continue-card .cc-txt b { font-size: 1.1rem; }
+.health-banner.slim { padding: 10px 14px; border-width: 1px; margin: 14px 0; }
+.quick-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 0 0 22px; }
+.quick-links a { display: flex; align-items: center; gap: 8px; padding: 12px 14px; min-height: 48px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); color: var(--text); text-decoration: none; font-weight: 600; }
+.quick-links a:hover, .quick-links a:focus-visible { border-color: var(--accent-money, #1b7f5c); }
