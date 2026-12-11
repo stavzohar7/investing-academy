@@ -180,3 +180,43 @@ th { background: color-mix(in srgb, var(--strong) 6%, transparent); }
 .quick-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 0 0 22px; }
 .quick-links a { display: flex; align-items: center; gap: 8px; padding: 12px 14px; min-height: 48px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); color: var(--text); text-decoration: none; font-weight: 600; }
 .quick-links a:hover, .quick-links a:focus-visible { border-color: var(--accent-money, #1b7f5c); }
+
+/* ===== קריאה במקטעים בשיעור ===== */
+.lesson-goal { margin: 0 0 18px; padding: 12px 16px; border-radius: 14px; border: 1px solid var(--line); background: color-mix(in srgb, var(--accent-invest, #5aa9ff) 8%, var(--card)); }
+.lesson-goal summary { font-weight: 800; cursor: pointer; }
+.lesson-goal ul { margin: 8px 0 0; padding-inline-start: 20px; }
+.lesson-goal li { margin: 4px 0; }
+.seg-on .lsec { display: none; }
+.seg-on .lsec.active { display: block; animation: segIn .25s ease; }
+.seg-on .lsec > h3:first-child { margin-top: .4em; }
+@keyframes segIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.seg-bar { display: none; }
+.seg-on .seg-bar { display: flex; align-items: center; gap: 10px; position: sticky; bottom: 10px; z-index: 20; margin: 18px 0; padding: 10px; border-radius: 16px; border: 1px solid var(--line); background: var(--card); box-shadow: 0 8px 26px rgba(0, 0, 0, .18); }
+.seg-mid { flex: 1; min-width: 0; text-align: center; }
+.seg-count { font-size: .82rem; color: var(--muted); font-weight: 700; }
+.seg-dots { display: flex; justify-content: center; gap: 5px; margin-top: 6px; flex-wrap: wrap; }
+.seg-dot { width: 10px; height: 10px; padding: 0; border-radius: 50%; border: 0; background: var(--line); cursor: pointer; }
+.seg-dot.past { background: color-mix(in srgb, var(--accent-money, #1b7f5c) 60%, var(--line)); }
+.seg-dot.on { background: var(--accent-money, #1b7f5c); transform: scale(1.35); }
+.seg-bar .btn { min-height: 44px; white-space: nowrap; }
+.seg-bar .btn:disabled { opacity: .4; }
+.seg-on:not(.seg-end) .takeaways, .seg-on:not(.seg-end) .practical, .seg-on:not(.seg-end) .quiz, .seg-on:not(.seg-end) .notes { display: none; }
+.seg-on.seg-end .seg-bar { position: static; box-shadow: none; }
+@media (max-width: 760px) { .seg-on .seg-bar { bottom: 68px; } .seg-dots { display: none; } }
+
+/* ===== תפריט מלא (ux.js) ===== */
+.menu-sheet { width: min(760px, 100vw); max-width: 100vw; max-height: 88vh; margin: auto auto 0; padding: 0; border: 1px solid var(--line); border-radius: 22px 22px 0 0; background: var(--card); color: var(--text); overflow: hidden; }
+@media (min-width: 761px) { .menu-sheet { margin: 6vh auto auto; border-radius: 22px; max-height: 86vh; } }
+.menu-sheet::backdrop { background: rgba(5, 8, 16, .6); backdrop-filter: blur(3px); }
+.menu-sheet[open] { display: flex; flex-direction: column; animation: segIn .2s ease; }
+.ms-head { display: flex; align-items: center; gap: 8px; padding: 14px 16px 8px; }
+.ms-head h2 { margin: 0; flex: 1; font-size: 1.2rem; }
+.ms-top { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; padding: 6px 16px 12px; border-bottom: 1px solid var(--line); }
+.ms-top .btn { justify-content: center; min-height: 46px; }
+.ms-body { overflow: auto; padding: 8px 16px 24px; overscroll-behavior: contain; }
+.ms-group h3 { margin: 16px 0 6px; font-size: .95rem; color: var(--muted); }
+.ms-group ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 6px; }
+.ms-group a { display: flex; align-items: center; gap: 10px; padding: 10px 12px; min-height: 52px; border-radius: 12px; border: 1px solid var(--line); text-decoration: none; color: var(--text); }
+.ms-group a:hover, .ms-group a:focus-visible { border-color: var(--accent-money, #1b7f5c); background: color-mix(in srgb, var(--accent-money, #1b7f5c) 8%, transparent); }
+.ms-group a > span:first-child { font-size: 1.4rem; }
+.ms-group a small { display: block; color: var(--muted); font-size: .78rem; }

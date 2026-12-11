@@ -230,9 +230,11 @@ Routes.lesson = function (id) {
       <div class="lesson-tools mb">
         <button class="btn ghost small" type="button" id="speakBtn" aria-pressed="false">🔊 הקרא לי</button>
         <a class="btn small" href="#present/${L.id}">🎬 צפה כמצגת מוקרנת</a>
+        <button class="btn ghost small" type="button" id="modeBtn" aria-pressed="true">📜 הצג הכול ברצף</button>
         <a class="btn ghost small" href="#quiz">📝 קפוץ לבוחן</a>
         <a class="btn ghost small" href="#notesBox">✏️ ההערות שלי</a>
       </div>
+      <details class="lesson-goal"><summary>🎯 מה תדעו בסוף השיעור</summary><ul>${L.takeaways.slice(0, 4).map(t => `<li>${esc(t)}</li>`).join("")}</ul></details>
       <div class="lesson-body" id="lessonBody">${L.body}</div>
       <section class="takeaways" aria-labelledby="tkTitle"><h2 id="tkTitle">📌 סיכום השיעור</h2><ul>${L.takeaways.map(t => `<li>${esc(t)}</li>`).join("")}</ul></section>
       ${L.practical ? `<section class="card practical" aria-labelledby="prTitle"><h2 id="prTitle">🛠️ מה עושים בפועל</h2><p class="small muted">משימות קצרות שהופכות את השיעור למעשה:</p><ol>${L.practical.map(t => `<li>${esc(t)}</li>`).join("")}</ol>${(L.practicalLinks || []).length ? `<p class="small">🧰 כלים באתר לתרגול: ${L.practicalLinks.map(x => `<a href="${x[1]}">${esc(x[0])}</a>`).join(" · ")}</p>` : ""}</section>` : ""}
@@ -278,9 +280,64 @@ Routes.lesson = function (id) {
   heads.forEach((h, i) => h.id = "sec-" + i);
   $("#toc").innerHTML = heads.map((h, i) => `<li><a href="#" data-sec="sec-${i}">${esc(h.textContent)}</a></li>`).join("") +
     `<li><a href="#" data-sec="quiz">📝 בוחן</a></li>`;
+  // ---- קריאה במקטעים: מקטע אחד בכל פעם, עם התקדמות וכפתור "הבא" ----
+  let seg = null;
+  (function () {
+    const body = $("#lessonBody"), art = $(".lesson-wrap article"), modeBtn = $("#modeBtn");
+    const secs = []; let cur = null;
+    [...body.childNodes].forEach(n => {
+      if (n.nodeType === 1 && n.tagName === "H3") { cur = null; }
+      if (!cur) {
+        if (n.nodeType !== 1 && !n.textContent.trim()) return;
+        cur = document.createElement("section"); cur.className = "lsec"; secs.push(cur);
+      }
+      cur.appendChild(n);
+    });
+    if (secs.length < 3) { secs.forEach(x => body.appendChild(x)); modeBtn.hidden = true; return; }
+    body.innerHTML = ""; secs.forEach(x => body.appendChild(x));
+    const bar = document.createElement("div"); bar.className = "seg-bar"; bar.setAttribute("aria-label", "ניווט בין מקטעי השיעור");
+    bar.innerHTML = `<button type="button" class="btn ghost" id="segPrev">→ הקודם</button>
+      <div class="seg-mid"><div class="seg-count" id="segCount" aria-live="polite"></div><div class="seg-dots" id="segDots"></div></div>
+      <button type="button" class="btn" id="segNext">הבא ←</button>`;
+    body.after(bar);
+    const last = secs.length - 1; let i = 0, on = true;
+    try { on = localStorage.getItem("ia-lessonmode") !== "flow"; } catch (e) {}
+    $("#segDots").innerHTML = secs.map((_, k) => `<button type="button" class="seg-dot" data-k="${k}" aria-label="מקטע ${k + 1}"></button>`).join("");
+    const show = (k, scroll) => {
+      i = Math.max(0, Math.min(last, k));
+      secs.forEach((x, j) => x.classList.toggle("active", j === i));
+      $$(".seg-dot").forEach((d, j) => { d.classList.toggle("on", j === i); d.classList.toggle("past", j < i); });
+      $("#segCount").textContent = `מקטע ${i + 1} מתוך ${secs.length}`;
+      $("#segPrev").disabled = i === 0;
+      $("#segNext").textContent = i === last ? "לבוחן ←" : "הבא ←";
+      art.classList.toggle("seg-end", i === last);
+      $("#readbar").style.width = ((i + 1) / secs.length * 100) + "%";
+      if (scroll) body.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+    const setMode = m => {
+      on = m; art.classList.toggle("seg-on", on);
+      modeBtn.textContent = on ? "📜 הצג הכול ברצף" : "📖 קריאה במקטעים"; modeBtn.setAttribute("aria-pressed", on);
+      try { localStorage.setItem("ia-lessonmode", on ? "seg" : "flow"); } catch (e) {}
+      if (on) show(i);
+    };
+    $("#segPrev").onclick = () => show(i - 1, true);
+    $("#segNext").onclick = () => { if (i === last) { $("#quiz").scrollIntoView({ behavior: "smooth", block: "start" }); } else show(i + 1, true); };
+    $$(".seg-dot").forEach(d => d.onclick = () => show(+d.dataset.k, true));
+    modeBtn.onclick = () => setMode(!on);
+    seg = { goto(sid) {
+      if (!on) return false;
+      if (sid === "quiz" || sid === "notesBox") { show(last); return false; }
+      const k = secs.findIndex(x => x.querySelector("#" + sid));
+      if (k < 0) return false; show(k, true); return true;
+    } };
+    setMode(on);
+  })();
+
   $$("#toc a, .lesson-tools a[href^='#quiz'], .lesson-tools a[href^='#notesBox']").forEach(a => a.addEventListener("click", e => {
     e.preventDefault();
-    const target = $("#" + (a.dataset.sec || a.getAttribute("href").slice(1)));
+    const sid = a.dataset.sec || a.getAttribute("href").slice(1);
+    if (seg && seg.goto(sid)) return;
+    const target = $("#" + sid);
     target.scrollIntoView({ behavior: "smooth", block: "start" });
     if (!target.hasAttribute("tabindex")) target.tabIndex = -1;
     target.focus({ preventScroll: true });
@@ -288,7 +345,7 @@ Routes.lesson = function (id) {
 
   // reading progress
   window.onscroll = () => {
-    const art = $(".lesson-wrap article"); if (!art) return;
+    const art = $(".lesson-wrap article"); if (!art || art.classList.contains("seg-on")) return;
     const r = art.getBoundingClientRect();
     const p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
     $("#readbar").style.width = (p * 100) + "%";
